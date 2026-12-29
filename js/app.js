@@ -305,8 +305,9 @@
   }
 
   function renderProgressNav() {
-    const currentIdx = STEP_ORDER.indexOf(state.currentStep);
     const list = $('#journey-steps');
+    if (!list) return;
+    const currentIdx = STEP_ORDER.indexOf(state.currentStep);
     list.innerHTML = CAMPAIGN.copywriting.progressSteps
       .map((st, idx) => {
         const isActive = idx === currentIdx;

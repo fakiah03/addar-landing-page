@@ -1,4 +1,5 @@
 _backup_v1/
+.netlify/
 js/config.js
 assets/products-grid.png
 .DS_Store
