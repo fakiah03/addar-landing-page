@@ -42,7 +42,7 @@ window.ADDAR_PRODUCTS = {
     {
       id: 'semua',
       label: 'Lihat Semua Promosi',
-      image: 'assets/kak-lin-portrait.png',
+      image: 'assets/kak-lin-real.jpg',
     },
   ],
 

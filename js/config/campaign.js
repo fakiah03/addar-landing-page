@@ -17,7 +17,7 @@ window.ADDAR_CAMPAIGN = {
     logoLightImageUrl: 'assets/addar-logo-light.png',
     kakLinName: 'Kak Lin',
     kakLinTitle: 'Perunding Penjagaan Kulit ADDAR Beauty',
-    kakLinPortrait: 'assets/kak-lin-portrait.png',
+    kakLinPortrait: 'assets/kak-lin-real.jpg',
     giftBoxImage: 'assets/gift-box.png',
   },
 
