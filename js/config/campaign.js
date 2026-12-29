@@ -12,8 +12,9 @@ window.ADDAR_CAMPAIGN = {
   brand: {
     name: 'ADDAR Beauty',
     tagline: 'Penjagaan Kulit Pilihan Wanita Malaysia',
-    // Masukkan laluan gambar logo rasmi (PNG/SVG) apabila tersedia
-    logoImageUrl: '',
+    // Laluan gambar logo rasmi ADDAR Beauty
+    logoImageUrl: 'assets/addar-logo-dark.png',
+    logoLightImageUrl: 'assets/addar-logo-light.png',
     kakLinName: 'Kak Lin',
     kakLinTitle: 'Perunding Penjagaan Kulit ADDAR Beauty',
     kakLinPortrait: 'assets/kak-lin-portrait.png',
@@ -79,13 +80,16 @@ window.ADDAR_CAMPAIGN = {
     ],
 
     greeting: {
-      eyebrow: 'KHAS UNTUK PELANGGAN SETIA ADDAR BEAUTY',
+      eyebrow: 'KHAS BUAT AKAK YANG PERNAH BERSAMA ADDAR BEAUTY',
       headline: 'Assalamualaikum Akak Kesayangan Lin! ❤️',
       paragraphs: [
-        'Apa khabar akak hari ni? Sihat?',
-        'Lama rasanya Lin tak bertanya khabar akak.',
-        'Lin doakan akak sentiasa diberikan kesihatan yang baik, dimurahkan rezeki dan dipermudahkan segala urusan.',
-        'Terima kasih tau kak sebab selama ni masih setia bersama ADDAR Beauty. 🥰',
+        'RINDUNYAAA LIN DEKAT AKAK.. MASIH INGAT LIN LAGI TAK?',
+        'Pejam celik dah lama Lin tak dengar khabar daripada akak. Apa khabar akak sekarang ni? Sihat ke tu?',
+        'Walaupun dah lama akak tak membeli, Lin tetap menghargai kepercayaan dan sokongan yang pernah akak berikan kepada ADDAR Beauty.',
+        'Macam mana keadaan kulit wajah akak sekarang ni? Masih menggunakan produk ADDAR lagi ke?',
+        'Lin harap tahun 2027 ni menjadi permulaan yang lebih baik untuk akak kembali menjaga kecantikan dan menyayangi diri sendiri.',
+        'Kalau akak perlukan panduan penjagaan kulit, jangan segan nak cari Lin semula tau. Lin sedia membantu akak. 🥰',
+        'DAH LAMA TAK BERSAMA, JOM MULAKAN SEMULA PERJALANAN KECANTIKAN AKAK BERSAMA ADDAR!',
       ],
       question: 'Macam mana keadaan kulit akak sekarang?',
       hint: 'Tekan satu pilihan di bawah supaya Lin tahu perkembangan kulit akak.',

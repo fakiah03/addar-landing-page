@@ -111,10 +111,15 @@
   // 2. HYDRATE STATIC CONTENT FROM MODULAR CONFIGS
   // =========================================================================
   function hydrateStaticContent() {
-    // Brand Logo
+    // Brand Logo (replace fallback emblem + text with official logo)
     if (CAMPAIGN.brand.logoImageUrl) {
-      $('#brand-logo-slot').innerHTML =
-        '<img src="' + CAMPAIGN.brand.logoImageUrl + '" alt="' + CAMPAIGN.brand.name + '" style="max-height:44px">';
+      const lockup = $('#btn-brand-home');
+      lockup.innerHTML =
+        '<img class="brand-logo-img" src="' +
+        CAMPAIGN.brand.logoImageUrl +
+        '" alt="' +
+        CAMPAIGN.brand.name +
+        '">';
     }
 
     // Header & Floating WhatsApp
