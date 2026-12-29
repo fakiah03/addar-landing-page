@@ -1,0 +1,6 @@
+_backup_v1/
+js/config.js
+assets/products-grid.png
+.DS_Store
+Thumbs.db
+*.log
