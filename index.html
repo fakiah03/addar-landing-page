@@ -2,150 +2,183 @@
 <html lang="ms">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>ADDAR Beauty • Promosi Tahun Baru 2027 Bersama Kak Lin</title>
-  <meta name="description" content="Halaman promosi istimewa ADDAR Beauty 2027 bersama Kak Lin, peluang Cabutan Bertuah 2027, serta pilihan Order Sendiri atau dibantu Team Sales.">
+  <meta name="description" content="Promosi Tahun Baru ADDAR Beauty 2027 bersama Kak Lin. Layanan mesra, peluang Cabutan Bertuah 2027, serta pilihan Order Sendiri atau dibantu Team Sales.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
   <a href="#main-content" class="skip-link visually-hidden">Langkau ke kandungan utama</a>
 
-  <!-- Top Header -->
-  <header class="site-header">
+  <!-- Compact Sticky Boutique Header -->
+  <header class="site-header" id="site-header">
     <div class="container header-inner">
-      <button type="button" class="brand-lockup" id="btn-brand-home" aria-label="ADDAR Beauty — Kembali ke sapaan">
-        <span class="brand-emblem" aria-hidden="true">
-          <svg viewBox="0 0 36 36" fill="none">
-            <circle cx="18" cy="18" r="16.5" stroke="currentColor" stroke-width="1.6"/>
-            <path d="M18 8.5L25.2 26H22.1L20.4 21.7H15.6L13.9 26H10.8L18 8.5ZM19.5 19.3L18 15.2L16.5 19.3H19.5Z" fill="currentColor"/>
-          </svg>
-        </span>
-        <span class="brand-text" id="brand-logo-slot">
-          <span class="brand-name">ADDAR</span>
-          <span class="brand-sub">BEAUTY</span>
-        </span>
+      <button type="button" class="brand-btn" id="btn-brand-home" aria-label="ADDAR Beauty — Kembali ke halaman sapaan">
+        <img
+          id="header-logo"
+          class="brand-logo"
+          src="assets/addar-logo-dark.png"
+          alt="ADDAR Beauty"
+          width="60"
+          height="60"
+        >
       </button>
 
-      <button type="button" class="btn-skip-promo" id="btn-skip-promo">
-        Terus Lihat Promosi
+      <button type="button" class="btn-header-promo" id="btn-skip-promo">
+        Lihat Promosi
       </button>
     </div>
   </header>
 
   <main id="main-content" tabindex="-1">
     <!-- =================================================================
-         STEP 1 & 2 — PERSONAL GREETING & CUSTOMER ENGAGEMENT
+         STEP 1 — PERSONAL GREETING (KAK LIN ABOVE THE FOLD ON MOBILE)
     ================================================================== -->
-    <section id="view-greeting" class="step-view" data-step="greeting">
-      <div class="container">
-        <div class="greeting-card">
-          <div class="greeting-copy">
-            <p class="eyebrow-gold" id="g-eyebrow"></p>
-            <h1 id="g-headline"></h1>
-            <div class="greeting-paragraphs" id="g-paragraphs"></div>
+    <section id="view-greeting" class="step-view step-greeting" data-step="greeting">
+      <div class="container narrow-container">
+        <div class="greeting-hero">
+          <div class="greeting-head">
+            <p class="gold-label" id="s1-label"></p>
+            <h1 class="greeting-title" id="s1-headline"></h1>
           </div>
 
-          <div class="greeting-visual">
-            <div class="portrait-frame">
+          <div class="greeting-portrait-col">
+            <figure class="portrait-card">
               <img
-                id="g-portrait"
+                id="s1-portrait"
                 src="assets/kak-lin-real.jpg"
                 alt="Kak Lin, Perunding Penjagaan Kulit ADDAR Beauty"
-                width="640"
-                height="480"
+                width="800"
+                height="600"
                 fetchpriority="high"
               >
-              <div class="portrait-caption">
-                <span class="online-dot" aria-hidden="true"></span>
+              <figcaption class="portrait-tag">
+                <span class="tag-bullet" aria-hidden="true">●</span>
                 <div>
-                  <strong id="g-consultant-name">Kak Lin</strong>
-                  <span id="g-consultant-title">Perunding Penjagaan Kulit ADDAR Beauty</span>
+                  <strong id="s1-consultant-name">Kak Lin</strong>
+                  <span id="s1-consultant-title">Perunding Penjagaan Kulit ADDAR Beauty</span>
+                </div>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="greeting-interaction">
+            <p class="greeting-msg" id="s1-short-msg"></p>
+
+            <div class="wellbeing-actions" id="wellbeing-actions" role="group" aria-label="Respons khabar akak">
+              <!-- Rendered by app.js -->
+            </div>
+
+            <!-- Personalised Reply from Kak Lin (Never auto-advances) -->
+            <div id="s1-reply-box" class="chat-reply-card" hidden aria-live="polite">
+              <div class="chat-bubble-row">
+                <img src="assets/kak-lin-real.jpg" alt="" class="chat-avatar" width="52" height="52">
+                <div class="chat-bubble">
+                  <p class="chat-sender">Kak Lin</p>
+                  <p class="chat-text" id="s1-reply-text"></p>
                 </div>
               </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Step 2: Interactive Engagement Question -->
-        <div class="engagement-section">
-          <h2 id="g-question"></h2>
-          <p class="supporting-text" id="g-hint"></p>
-
-          <div class="skin-choices" id="skin-choices" role="group" aria-label="Pilihan keadaan kulit akak sekarang">
-            <!-- Rendered by app.js -->
-          </div>
-
-          <!-- Kak Lin's Personalized Response -->
-          <div id="kak-lin-reply-box" class="reply-panel" hidden aria-live="polite">
-            <div class="reply-inner">
-              <img
-                src="assets/kak-lin-real.jpg"
-                alt=""
-                class="reply-avatar"
-                width="60"
-                height="60"
-              >
-              <div class="reply-body">
-                <p class="reply-sender">Kak Lin • ADDAR Beauty</p>
-                <p class="reply-text" id="kak-lin-reply-text"></p>
-              </div>
-            </div>
-            <div class="reply-actions">
-              <button type="button" class="btn-primary" id="btn-to-surprise">
-                Lihat Kejutan Daripada Lin
+              <button type="button" class="btn-primary btn-full" id="btn-to-skincheck">
+                Teruskan Bersama Lin →
               </button>
             </div>
-          </div>
 
-          <div class="skip-inline-wrap">
-            <button type="button" class="btn-link-subtle" id="btn-skip-inline">
-              Terus Lihat Promosi →
-            </button>
+            <!-- Preserved Longer Approved Appreciation Copy -->
+            <details class="appreciation-details">
+              <summary id="s1-expand-title">Baca Ucapan Penuh Kak Lin</summary>
+              <div class="appreciation-body" id="s1-full-copy"></div>
+            </details>
           </div>
         </div>
       </div>
     </section>
 
     <!-- =================================================================
-         STEP 3 — SURPRISE GIFT
+         STEP 2 — INTERACTIVE SKIN CHECK
     ================================================================== -->
-    <section id="view-surprise" class="step-view" data-step="surprise" hidden>
-      <div class="container">
-        <div class="surprise-card">
-          <div class="surprise-copy">
-            <p class="eyebrow-gold" id="s-eyebrow"></p>
-            <h2 id="s-headline"></h2>
-            <p class="lead-copy" id="s-body"></p>
-            <div class="action-row">
-              <button type="button" class="btn-primary btn-wide-mobile" id="btn-open-gift">
-                BUKA KEJUTAN SAYA
-              </button>
-            </div>
-            <button type="button" class="btn-back-link" data-go-step="greeting">
-              ← Kembali ke Sapaan
-            </button>
+    <section id="view-skincheck" class="step-view step-skincheck" data-step="skincheck" hidden>
+      <div class="container narrow-container">
+        <div class="chat-intro">
+          <img src="assets/kak-lin-real.jpg" alt="" class="chat-avatar chat-avatar-lg" width="60" height="60">
+          <div class="chat-bubble chat-bubble-intro">
+            <p class="chat-sender">Kak Lin • ADDAR Beauty</p>
+            <h2 class="step-heading" id="s2-question"></h2>
+            <p class="supporting-text" id="s2-supporting"></p>
           </div>
+        </div>
 
-          <div class="surprise-visual">
+        <div class="skin-cards" id="skin-cards" role="group" aria-label="Pilihan keadaan kulit akak sekarang">
+          <!-- Rendered by app.js -->
+        </div>
+
+        <!-- Empathetic Reply + Surprise Bridge -->
+        <div id="s2-reply-box" class="chat-reply-card" hidden aria-live="polite">
+          <div class="chat-bubble-row">
+            <img src="assets/kak-lin-real.jpg" alt="" class="chat-avatar" width="52" height="52">
+            <div class="chat-bubble">
+              <p class="chat-sender">Kak Lin</p>
+              <p class="chat-text" id="s2-reply-text"></p>
+              <p class="chat-text chat-bridge" id="s2-bridge-text"></p>
+            </div>
+          </div>
+          <button type="button" class="btn-primary btn-full" id="btn-to-surprise">
+            Jom Tengok Kejutan Lin 🎁
+          </button>
+        </div>
+
+        <div class="back-row">
+          <button type="button" class="btn-back-subtle" data-go-step="greeting">
+            ← Kembali
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         STEP 3 — INTERACTIVE SURPRISE GIFT
+    ================================================================== -->
+    <section id="view-surprise" class="step-view step-surprise" data-step="surprise" hidden>
+      <div class="container narrow-container">
+        <div class="surprise-stage">
+          <p class="gold-label" id="s3-label"></p>
+          <h2 class="step-heading-lg" id="s3-headline"></h2>
+          <p class="supporting-lead" id="s3-message"></p>
+
+          <!-- Gift Box MUST appear BEFORE CTA on mobile -->
+          <div class="gift-showcase">
+            <span class="sparkle sp-1" aria-hidden="true">✦</span>
+            <span class="sparkle sp-2" aria-hidden="true">✦</span>
+            <span class="sparkle sp-3" aria-hidden="true">✧</span>
             <button
               type="button"
-              class="gift-box-btn"
-              id="gift-box-btn"
+              class="gift-trigger"
+              id="gift-trigger"
               aria-label="Tekan kotak hadiah merah berreben emas untuk membuka kejutan"
             >
-              <span class="gift-gold-ring" aria-hidden="true"></span>
+              <span class="gift-aura" aria-hidden="true"></span>
               <img
-                id="s-gift-img"
+                id="s3-gift-img"
                 src="assets/gift-box.png"
-                alt="Kotak hadiah merah eksklusif dengan reben emas champagne"
-                class="gift-box-img"
-                width="480"
-                height="480"
+                alt="Kotak hadiah merah dengan reben emas champagne"
+                class="gift-image"
+                width="420"
+                height="420"
               >
-              <span class="gift-tap-label" id="s-tap-hint"></span>
+            </button>
+            <div class="gift-shadow" aria-hidden="true"></div>
+          </div>
+
+          <button type="button" class="btn-primary btn-wide" id="btn-open-gift">
+            BUKA HADIAH SAYA 🎁
+          </button>
+          <p class="tap-caption" id="s3-tap-hint"></p>
+
+          <div class="back-row">
+            <button type="button" class="btn-back-subtle" data-go-step="skincheck">
+              ← Kembali
             </button>
           </div>
         </div>
@@ -153,54 +186,48 @@
     </section>
 
     <!-- =================================================================
-         STEP 4 — CABUTAN BERTUAH 2027
+         STEP 4 — CABUTAN BERTUAH ADDAR 2027 (GOLDEN TICKET)
     ================================================================== -->
-    <section id="view-luckydraw" class="step-view" data-step="luckydraw" hidden>
-      <div class="container">
-        <div class="luckydraw-card">
-          <div class="center-header">
-            <p class="gold-badge" id="ld-title"></p>
-            <h2 id="ld-subheadline"></h2>
-            <div class="ld-paragraphs" id="ld-paragraphs"></div>
-          </div>
+    <section id="view-luckydraw" class="step-view step-luckydraw" data-step="luckydraw" hidden>
+      <div class="container narrow-container">
+        <div class="luckydraw-stage">
+          <p class="gold-label">TAWARAN TAHUN BARU 2027</p>
+          <h2 class="step-heading-lg" id="s4-title"></h2>
+          <p class="supporting-lead" id="s4-supporting"></p>
 
-          <!-- Highlight RM100 Banner -->
-          <div class="rm100-banner">
-            <div class="rm100-left">
-              <span class="rm100-kicker">PEMBELIAN MINIMUM</span>
-              <p class="rm100-amount">RM100 <span>sebulan</span></p>
-            </div>
-            <div class="rm100-right">
-              <p class="rm100-period-label" id="ld-period-label"></p>
-              <p class="rm100-period-value" id="ld-period-value"></p>
+          <!-- Golden Ticket Card -->
+          <div class="golden-ticket">
+            <div class="ticket-notch ticket-notch-left" aria-hidden="true"></div>
+            <div class="ticket-notch ticket-notch-right" aria-hidden="true"></div>
+            <div class="ticket-inner">
+              <p class="ticket-kicker">✦ PELUANG CABUTAN BERTUAH 2027 ✦</p>
+              <p class="ticket-amount" id="s4-ticket-amount">RM100</p>
+              <p class="ticket-unit" id="s4-ticket-unit">SEBULAN</p>
+              <p class="ticket-caption" id="s4-ticket-caption"></p>
             </div>
           </div>
 
-          <!-- Poster Rasmi & Gambar Hadiah (Placeholders) -->
-          <div class="ld-media-grid">
-            <figure class="placeholder-frame" id="ld-poster-slot"></figure>
-            <figure class="placeholder-frame" id="ld-prize-slot"></figure>
+          <!-- Official Poster / Prize Images (Gracefully hidden when unavailable) -->
+          <div id="s4-official-media" class="official-media-grid" hidden></div>
+
+          <!-- Simplified 3-Step Participation Guide -->
+          <div class="guide-block">
+            <h3 class="guide-title">Cara Penyertaan Ringkas</h3>
+            <ol class="guide-steps" id="s4-steps"></ol>
+            <p class="disclaimer-copy" id="s4-disclaimer"></p>
           </div>
 
-          <!-- Cara Penyertaan -->
-          <div class="how-to-join-box">
-            <h3>Cara Penyertaan</h3>
-            <ol class="join-steps-list" id="ld-join-steps"></ol>
-            <p class="disclaimer-note" id="ld-disclaimer"></p>
+          <!-- Expandable Terma & Syarat Accordion -->
+          <div class="terms-block">
+            <div id="s4-terms-list"></div>
           </div>
 
-          <!-- Terma & Syarat Accordion -->
-          <div class="terms-accordion">
-            <h3>Terma &amp; Syarat Cabutan Bertuah</h3>
-            <div id="ld-terms-list"></div>
-          </div>
-
-          <div class="center-actions">
-            <button type="button" class="btn-primary btn-wide-mobile" id="btn-want-to-win">
-              SAYA NAK PELUANG MENANG!
+          <div class="cta-stack">
+            <button type="button" class="btn-primary btn-wide" id="btn-want-to-win">
+              JOM LIHAT PROMOSI
             </button>
-            <button type="button" class="btn-back-link" data-go-step="surprise">
-              ← Kembali ke Kejutan
+            <button type="button" class="btn-back-subtle" data-go-step="surprise">
+              ← Kembali
             </button>
           </div>
         </div>
@@ -208,327 +235,290 @@
     </section>
 
     <!-- =================================================================
-         STEP 5 & 6 — SOFT SELLING & PRODUCT SELECTION
+         STEP 5 — PROMOTIONAL PRODUCT PAGE
     ================================================================== -->
-    <section id="view-shop" class="step-view" data-step="shop" hidden>
+    <section id="view-shop" class="step-view step-shop" data-step="shop" hidden>
       <div class="container">
-        <!-- Step 5: Soft Selling Header -->
-        <div class="soft-sell-box">
-          <div class="center-header">
-            <p class="eyebrow-gold" id="shop-eyebrow"></p>
-            <h2 id="shop-headline"></h2>
-            <div class="soft-sell-paragraphs" id="shop-paragraphs"></div>
-          </div>
+        <div class="shop-intro">
+          <h2 class="step-heading-lg" id="s5-headline"></h2>
+          <p class="supporting-lead" id="s5-supporting"></p>
+        </div>
 
-          <div class="ask-lin-row">
-            <a
-              id="btn-ask-lin-first"
-              class="btn-whatsapp-outline"
-              href="#"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <svg class="icon-md" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.33.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.8h-.01a9.88 9.88 0 0 1-5.04-1.38l-.36-.21-3.76.98 1-3.66-.24-.38a9.88 9.88 0 0 1-1.52-5.25c0-5.46 4.44-9.9 9.91-9.9 2.65 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.9-9.88 9.9Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"/>
-              </svg>
-              <span id="shop-ask-lin-label">Saya Nak Tanya Lin Dulu</span>
-            </a>
-          </div>
-
-          <!-- Category Visual Cards -->
-          <div class="category-cards" id="category-cards" role="group" aria-label="Pilih kategori produk ADDAR Beauty">
+        <!-- Compact Horizontal Scrollable Category Pills -->
+        <div class="category-pills-wrap">
+          <div class="category-pills" id="category-pills" role="group" aria-label="Pilih kategori produk ADDAR Beauty">
             <!-- Rendered by app.js -->
           </div>
         </div>
 
-        <!-- Lucky Draw Dynamic Progress Bar -->
-        <div class="progress-card" id="shop-progress-card" aria-live="polite">
-          <div class="progress-header">
-            <div class="progress-title-wrap">
-              <span class="gold-gift-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none">
-                  <path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8m16 0H4m16 0V8a2 2 0 0 0-2-2h-3.5M4 12V8a2 2 0 0 1 2-2h3.5m2.5 16V6m0 0c0-1.66-1.12-3-2.5-3S7 4.34 7 6h5Zm0 0c0-1.66 1.12-3 2.5-3S17 4.34 17 6h-5Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </span>
-              <span class="progress-heading">Kelayakan Cabutan Bertuah 2027</span>
-            </div>
-            <strong class="progress-counter" id="shop-progress-counter">RM0.00 / RM100.00</strong>
+        <!-- Compact Lucky Draw Eligibility Tracker -->
+        <div class="eligibility-tracker" id="shop-tracker" aria-live="polite">
+          <div class="tracker-top">
+            <span class="tracker-label">🎁 Peluang Cabutan Bertuah</span>
+            <strong class="tracker-amount" id="tracker-amount">RM0.00 / RM100.00</strong>
           </div>
-          <div class="progress-track" aria-hidden="true">
-            <div class="progress-fill" id="shop-progress-fill" style="width: 0%"></div>
+          <div class="tracker-bar" aria-hidden="true">
+            <div class="tracker-fill" id="tracker-fill" style="width: 0%"></div>
           </div>
-          <progress class="visually-hidden" id="shop-progress-native" max="10000" value="0">0%</progress>
-          <p class="progress-msg" id="shop-progress-msg"></p>
-          <p class="progress-note">Caj penghantaran tidak termasuk dalam perkiraan RM100. Penyertaan rasmi hanya disahkan selepas pesanan sebenar disahkan.</p>
+          <progress class="visually-hidden" id="tracker-native" max="10000" value="0">0%</progress>
+          <p class="tracker-msg" id="tracker-msg"></p>
+          <p class="tracker-note">Tertakluk kepada pengesahan tempahan dan pembayaran rasmi. Caj penghantaran tidak termasuk.</p>
         </div>
 
-        <!-- Step 6: Product Packages Grid -->
-        <div id="products-anchor" class="products-header">
-          <h3 id="active-category-heading">Semua Pakej Promosi</h3>
-          <p class="supporting-text">Akak boleh pilih lebih daripada satu pakej. Pilihan akak kekal disimpan walaupun bertukar kategori.</p>
-        </div>
-
+        <!-- Product Packages Grid -->
         <div class="products-grid" id="products-grid">
           <!-- Rendered by app.js -->
         </div>
 
-        <p class="sample-footnote" id="shop-sample-note"></p>
+        <div class="shop-footer-help">
+          <p class="supporting-text" id="s5-sample-note"></p>
+          <a
+            id="btn-ask-lin-first"
+            class="btn-wa-soft"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg class="icon-md" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.33.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.8h-.01a9.88 9.88 0 0 1-5.04-1.38l-.36-.21-3.76.98 1-3.66-.24-.38a9.88 9.88 0 0 1-1.52-5.25c0-5.46 4.44-9.9 9.91-9.9 2.65 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.9-9.88 9.9Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"/>
+            </svg>
+            <span id="s5-ask-lin-label">Saya Nak Tanya Lin Dulu</span>
+          </a>
+        </div>
       </div>
     </section>
 
     <!-- =================================================================
-         STEP 7 & 8 — ORDER SUMMARY, CHECKOUT METHOD & SELF CHECKOUT
+         STEP 6 & 7 — ORDER SUMMARY, CHECKOUT CHOICE & SELF-CHECKOUT
     ================================================================== -->
-    <section id="view-checkout" class="step-view" data-step="checkout" hidden>
-      <div class="container">
-        <!-- SUB-VIEW 1: Order Summary + Checkout Method Selection -->
+    <section id="view-checkout" class="step-view step-checkout" data-step="checkout" hidden>
+      <div class="container narrow-container">
+        <!-- SUB-VIEW 1: Order Summary + Checkout Choice -->
         <div id="checkout-summary-stage">
-          <div class="summary-shell">
-            <div class="summary-top-row">
-              <div>
-                <p class="eyebrow-gold">SEMAKAN TEMPAHAN AKAK</p>
-                <h2 id="summary-headline">Jom Semak Pilihan Akak Dulu!</h2>
-              </div>
-              <div class="summary-top-actions">
-                <button type="button" class="btn-secondary-sm" id="btn-add-more-products">
-                  + Tambah Produk
-                </button>
-                <button type="button" class="btn-link-red" id="btn-edit-selection">
-                  Ubah Pilihan
-                </button>
-              </div>
-            </div>
-
-            <!-- Empty Cart State -->
-            <div id="empty-cart-box" class="empty-cart-box" hidden>
-              <h3 id="empty-cart-title">Belum Ada Pakej Dipilih</h3>
-              <p id="empty-cart-desc"></p>
-              <button type="button" class="btn-primary" id="btn-empty-back-shop">
-                Lihat Pakej Promosi
+          <div class="summary-header">
+            <h2 class="step-heading-lg" id="s6-headline">Ini Pilihan Akak ❤️</h2>
+            <div class="summary-quick-links">
+              <button type="button" class="btn-pill-soft" id="btn-add-more-products">
+                + Tambah Produk
+              </button>
+              <button type="button" class="btn-link-burgundy" id="btn-edit-selection">
+                Ubah Pilihan
               </button>
             </div>
-
-            <!-- Populated Cart Content -->
-            <div id="populated-cart-box">
-              <div class="summary-items" id="summary-items">
-                <!-- Rendered by app.js -->
-              </div>
-
-              <!-- Subtotal & Lucky Draw Progress -->
-              <div class="summary-totals-box">
-                <div class="total-line">
-                  <span>Jumlah keseluruhan sebelum penghantaran</span>
-                  <strong class="total-price-lg" id="summary-subtotal">RM0.00</strong>
-                </div>
-                <div class="summary-ld-progress" id="summary-ld-progress">
-                  <div class="progress-header">
-                    <span class="progress-heading">Status Cabutan Bertuah 2027</span>
-                    <strong class="progress-counter" id="summary-ld-counter">RM0.00 / RM100.00</strong>
-                  </div>
-                  <div class="progress-track" aria-hidden="true">
-                    <div class="progress-fill" id="summary-ld-fill" style="width: 0%"></div>
-                  </div>
-                  <p class="progress-msg" id="summary-ld-msg"></p>
-                </div>
-              </div>
-
-              <!-- STEP 8: Checkout Method Selection -->
-              <div class="method-section" id="checkout-method-section">
-                <div class="center-header">
-                  <h2 id="method-headline">Akak Nak Order Macam Mana? 🥰</h2>
-                  <p class="lead-copy" id="method-subheadline"></p>
-                </div>
-
-                <div class="method-grid">
-                  <!-- OPTION A: ORDER SENDIRI -->
-                  <div class="method-card method-card-self">
-                    <div class="method-icon method-icon-red" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" fill="none">
-                        <path d="M6 7h12l-1 13H7L6 7Zm3 0V5a3 3 0 0 1 6 0v2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
-                      </svg>
-                    </div>
-                    <h3 id="opt-a-title">Saya Nak Order Sendiri</h3>
-                    <p class="method-desc" id="opt-a-desc"></p>
-                    <ul class="method-benefits" id="opt-a-benefits"></ul>
-                    <button type="button" class="btn-primary btn-full" id="btn-choose-self">
-                      ORDER SENDIRI
-                    </button>
-                  </div>
-
-                  <!-- OPTION B: CHAT TEAM SALES -->
-                  <div class="method-card method-card-wa">
-                    <div class="method-icon method-icon-green" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.33.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.8h-.01a9.88 9.88 0 0 1-5.04-1.38l-.36-.21-3.76.98 1-3.66-.24-.38a9.88 9.88 0 0 1-1.52-5.25c0-5.46 4.44-9.9 9.91-9.9 2.65 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.9-9.88 9.9Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"/>
-                      </svg>
-                    </div>
-                    <h3 id="opt-b-title">Saya Nak Team Sales Bantu</h3>
-                    <p class="method-desc" id="opt-b-desc"></p>
-                    <ul class="method-benefits" id="opt-b-benefits"></ul>
-
-                    <div id="wa-share-skin-wrap" class="share-skin-opt" hidden>
-                      <label class="checkbox-row" for="chk-share-skin">
-                        <input type="checkbox" id="chk-share-skin">
-                        <span>Sertakan jawapan keadaan kulit saya dalam mesej WhatsApp</span>
-                      </label>
-                    </div>
-
-                    <a
-                      id="btn-choose-wa"
-                      class="btn-whatsapp btn-full"
-                      href="#"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      CHAT TEAM SALES
-                    </a>
-                    <p class="wa-send-note">Aplikasi WhatsApp akan dibuka dengan draf mesej. Akak boleh semak dahulu sebelum tekan Hantar.</p>
-                  </div>
-                </div>
-              </div>
-            </div>
           </div>
-        </div>
 
-        <!-- SUB-VIEW 2: FLOW A — SELF CHECKOUT FORM -->
-        <div id="self-checkout-stage" hidden>
-          <div class="checkout-shell">
-            <button type="button" class="btn-back-link" id="btn-back-to-summary">
-              ← Kembali ke Ringkasan Tempahan
+          <!-- Empty Cart State -->
+          <div id="empty-cart-box" class="empty-cart-card" hidden>
+            <h3 id="empty-cart-title">Belum Ada Pakej Dipilih</h3>
+            <p class="supporting-text" id="empty-cart-desc"></p>
+            <button type="button" class="btn-primary btn-wide" id="btn-empty-back-shop">
+              Lihat Pakej Promosi
             </button>
+          </div>
 
-            <div class="demo-banner" role="note">
-              <strong>Mod Simulasi Mockup:</strong> Borang ini adalah untuk semakan aliran Order Sendiri sahaja. Tiada pembayaran sebenar diproses dan tiada maklumat peribadi disimpan.
+          <!-- Populated Summary + Choice -->
+          <div id="populated-cart-box">
+            <div class="summary-list" id="summary-items"></div>
+
+            <div class="summary-total-panel">
+              <div class="summary-total-row">
+                <span>Jumlah Pilihan</span>
+                <strong class="summary-total-amount" id="summary-subtotal">RM0.00</strong>
+              </div>
+              <div class="summary-tracker-mini" id="summary-tracker-mini">
+                <div class="tracker-top">
+                  <span class="tracker-label">🎁 Peluang Cabutan Bertuah</span>
+                  <strong class="tracker-amount" id="summary-ld-counter">RM0.00 / RM100.00</strong>
+                </div>
+                <div class="tracker-bar" aria-hidden="true">
+                  <div class="tracker-fill" id="summary-ld-fill" style="width: 0%"></div>
+                </div>
+                <p class="tracker-msg" id="summary-ld-msg"></p>
+              </div>
             </div>
 
-            <div class="checkout-layout">
-              <form id="self-checkout-form" class="checkout-form" novalidate>
-                <h2>Order Sendiri — Maklumat Tempahan</h2>
+            <!-- STEP 7: Customer Checkout Choice -->
+            <div class="choice-section" id="checkout-choice-section">
+              <div class="choice-header">
+                <h2 class="step-heading-lg" id="s7-headline"></h2>
+                <p class="supporting-lead" id="s7-supporting"></p>
+              </div>
 
-                <!-- Section A: Maklumat Pelanggan -->
-                <fieldset class="form-section">
-                  <legend>1. Maklumat Pelanggan</legend>
-                  <div class="form-grid">
-                    <div class="field-group">
-                      <label for="co-name">Nama Penuh <span class="req">*</span></label>
-                      <input type="text" id="co-name" name="fullName" autocomplete="name" required placeholder="Contoh: Puan Aminah binti Ahmad">
-                      <p class="field-error" id="err-fullName" aria-live="polite"></p>
-                    </div>
-                    <div class="field-group">
-                      <label for="co-phone">Nombor Telefon <span class="req">*</span></label>
-                      <input type="tel" id="co-phone" name="phone" autocomplete="tel" required placeholder="Contoh: 0123456789">
-                      <p class="field-error" id="err-phone" aria-live="polite"></p>
-                    </div>
+              <div class="choice-stack">
+                <!-- OPTION A: ORDER SENDIRI -->
+                <div class="choice-card choice-card-self">
+                  <div class="choice-icon choice-icon-burgundy" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <path d="M6 7h12l-1 13H7L6 7Zm3 0V5a3 3 0 0 1 6 0v2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
                   </div>
-                </fieldset>
-
-                <!-- Section B: Alamat Penghantaran -->
-                <fieldset class="form-section">
-                  <legend>2. Alamat Penghantaran</legend>
-                  <div class="field-group">
-                    <label for="co-address">Alamat Penuh <span class="req">*</span></label>
-                    <textarea id="co-address" name="address" rows="3" autocomplete="street-address" required placeholder="No. rumah, nama jalan, taman / kampung"></textarea>
-                    <p class="field-error" id="err-address" aria-live="polite"></p>
-                  </div>
-
-                  <div class="form-grid form-grid-3">
-                    <div class="field-group">
-                      <label for="co-postcode">Poskod <span class="req">*</span></label>
-                      <input type="text" id="co-postcode" name="postcode" inputmode="numeric" maxlength="5" autocomplete="postal-code" required placeholder="Contoh: 43000">
-                      <p class="field-error" id="err-postcode" aria-live="polite"></p>
-                    </div>
-                    <div class="field-group">
-                      <label for="co-city">Bandar <span class="req">*</span></label>
-                      <input type="text" id="co-city" name="city" autocomplete="address-level2" required placeholder="Contoh: Kajang">
-                      <p class="field-error" id="err-city" aria-live="polite"></p>
-                    </div>
-                    <div class="field-group">
-                      <label for="co-state">Negeri <span class="req">*</span></label>
-                      <select id="co-state" name="state" autocomplete="address-level1" required>
-                        <option value="">— Pilih Negeri —</option>
-                      </select>
-                      <p class="field-error" id="err-state" aria-live="polite"></p>
-                    </div>
-                  </div>
-                </fieldset>
-
-                <!-- Section C: Kaedah Pembayaran -->
-                <fieldset class="form-section">
-                  <legend>3. Kaedah Pembayaran</legend>
-                  <div class="payment-options" id="payment-options">
-                    <!-- Rendered from ADDAR_SHIPPING.paymentMethods -->
-                  </div>
-                  <p class="field-error" id="err-paymentMethod" aria-live="polite"></p>
-
-                  <!-- COD Policy Warning Box -->
-                  <div id="cod-policy-box" class="cod-policy-box" hidden>
-                    <p class="cod-policy-title" id="cod-policy-title"></p>
-                    <p class="cod-policy-text" id="cod-policy-summary"></p>
-                    <label class="checkbox-row" for="co-cod-agree">
-                      <input type="checkbox" id="co-cod-agree" name="codAgreed">
-                      <span id="cod-policy-checkbox-label"></span>
-                    </label>
-                    <p class="field-error" id="err-codAgreed" aria-live="polite"></p>
-                  </div>
-                </fieldset>
-
-                <!-- Section D: Ringkasan Pembayaran -->
-                <div class="payment-summary-box">
-                  <h3>4. Ringkasan Pembayaran</h3>
-                  <div class="checkout-mini-items" id="co-mini-items"></div>
-
-                  <div class="calc-rows">
-                    <div class="calc-row">
-                      <span>Subtotal Produk</span>
-                      <strong id="co-subtotal">RM0.00</strong>
-                    </div>
-                    <div class="calc-row" id="co-discount-row" hidden>
-                      <span>Diskaun</span>
-                      <strong id="co-discount">-RM0.00</strong>
-                    </div>
-                    <div class="calc-row">
-                      <span id="co-shipping-label">Caj Penghantaran</span>
-                      <strong id="co-shipping">RM0.00</strong>
-                    </div>
-                    <div class="calc-row calc-row-total">
-                      <span>Jumlah Akhir</span>
-                      <strong id="co-final-total">RM0.00</strong>
-                    </div>
-                  </div>
-
-                  <div class="co-luckydraw-note" id="co-luckydraw-note"></div>
-
-                  <button type="submit" class="btn-primary btn-full" id="btn-confirm-order">
-                    SAHKAN TEMPAHAN SAYA
+                  <h3 id="opt-a-title">Saya Nak Order Sendiri</h3>
+                  <p class="choice-desc" id="opt-a-desc"></p>
+                  <button type="button" class="btn-primary btn-full" id="btn-choose-self">
+                    ORDER SENDIRI
                   </button>
                 </div>
-              </form>
+
+                <div class="choice-divider" aria-hidden="true">
+                  <span>ATAU</span>
+                </div>
+
+                <!-- OPTION B: CHAT TEAM SALES -->
+                <div class="choice-card choice-card-wa">
+                  <div class="choice-icon choice-icon-green" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.33.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.8h-.01a9.88 9.88 0 0 1-5.04-1.38l-.36-.21-3.76.98 1-3.66-.24-.38a9.88 9.88 0 0 1-1.52-5.25c0-5.46 4.44-9.9 9.91-9.9 2.65 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.9-9.88 9.9Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"/>
+                    </svg>
+                  </div>
+                  <h3 id="opt-b-title">Saya Nak Team Sales Bantu</h3>
+                  <p class="choice-desc" id="opt-b-desc"></p>
+
+                  <div id="wa-share-skin-wrap" class="share-skin-opt" hidden>
+                    <label class="checkbox-row" for="chk-share-skin">
+                      <input type="checkbox" id="chk-share-skin">
+                      <span>Sertakan jawapan keadaan kulit saya dalam mesej WhatsApp</span>
+                    </label>
+                  </div>
+
+                  <a
+                    id="btn-choose-wa"
+                    class="btn-whatsapp btn-full"
+                    href="#"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    CHAT TEAM SALES
+                  </a>
+                  <p class="wa-helper-note">WhatsApp akan dibuka dengan draf mesej. Akak boleh semak sebelum tekan Hantar.</p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- SUB-VIEW 3: DEMO ORDER CONFIRMATION -->
+        <!-- SUB-VIEW 2: SELF-CHECKOUT FORM -->
+        <div id="self-checkout-stage" hidden>
+          <button type="button" class="btn-back-subtle" id="btn-back-to-summary">
+            ← Kembali ke Pilihan Akak
+          </button>
+
+          <div class="demo-notice" role="note">
+            <strong>Mod Simulasi Demo:</strong> Borang ini untuk semakan aliran Order Sendiri sahaja. Tiada pembayaran sebenar diproses dan tiada data disimpan.
+          </div>
+
+          <form id="self-checkout-form" class="self-checkout-form" novalidate>
+            <h2 class="step-heading-lg">Maklumat Penghantaran &amp; Pembayaran</h2>
+
+            <fieldset class="form-block">
+              <legend>Maklumat Pelanggan</legend>
+              <div class="form-grid">
+                <div class="field-group">
+                  <label for="co-name">Nama Penuh <span class="req">*</span></label>
+                  <input type="text" id="co-name" name="fullName" autocomplete="name" required placeholder="Contoh: Puan Aminah binti Ahmad">
+                  <p class="field-error" id="err-fullName" aria-live="polite"></p>
+                </div>
+                <div class="field-group">
+                  <label for="co-phone">Nombor Telefon <span class="req">*</span></label>
+                  <input type="tel" id="co-phone" name="phone" autocomplete="tel" required placeholder="Contoh: 0123456789">
+                  <p class="field-error" id="err-phone" aria-live="polite"></p>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="form-block">
+              <legend>Alamat Penghantaran</legend>
+              <div class="field-group">
+                <label for="co-address">Alamat Penghantaran <span class="req">*</span></label>
+                <textarea id="co-address" name="address" rows="3" autocomplete="street-address" required placeholder="No. rumah, nama jalan, taman / kampung"></textarea>
+                <p class="field-error" id="err-address" aria-live="polite"></p>
+              </div>
+              <div class="form-grid form-grid-3">
+                <div class="field-group">
+                  <label for="co-postcode">Poskod <span class="req">*</span></label>
+                  <input type="text" id="co-postcode" name="postcode" inputmode="numeric" maxlength="5" autocomplete="postal-code" required placeholder="43000">
+                  <p class="field-error" id="err-postcode" aria-live="polite"></p>
+                </div>
+                <div class="field-group">
+                  <label for="co-city">Bandar <span class="req">*</span></label>
+                  <input type="text" id="co-city" name="city" autocomplete="address-level2" required placeholder="Kajang">
+                  <p class="field-error" id="err-city" aria-live="polite"></p>
+                </div>
+                <div class="field-group">
+                  <label for="co-state">Negeri <span class="req">*</span></label>
+                  <select id="co-state" name="state" autocomplete="address-level1" required>
+                    <option value="">— Pilih Negeri —</option>
+                  </select>
+                  <p class="field-error" id="err-state" aria-live="polite"></p>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="form-block">
+              <legend>Kaedah Pembayaran</legend>
+              <div class="payment-options" id="payment-options"></div>
+              <p class="field-error" id="err-paymentMethod" aria-live="polite"></p>
+
+              <div id="cod-policy-box" class="cod-policy-box" hidden>
+                <p class="cod-policy-title" id="cod-policy-title"></p>
+                <p class="cod-policy-text" id="cod-policy-summary"></p>
+                <label class="checkbox-row" for="co-cod-agree">
+                  <input type="checkbox" id="co-cod-agree" name="codAgreed">
+                  <span id="cod-policy-checkbox-label"></span>
+                </label>
+                <p class="field-error" id="err-codAgreed" aria-live="polite"></p>
+              </div>
+            </fieldset>
+
+            <div class="checkout-totals-card">
+              <h3>Ringkasan Pembayaran</h3>
+              <div class="checkout-mini-items" id="co-mini-items"></div>
+
+              <div class="calc-rows">
+                <div class="calc-row">
+                  <span>Subtotal</span>
+                  <strong id="co-subtotal">RM0.00</strong>
+                </div>
+                <div class="calc-row">
+                  <span id="co-shipping-label">Caj Penghantaran</span>
+                  <strong id="co-shipping">RM0.00</strong>
+                </div>
+                <div class="calc-row calc-row-grand">
+                  <span>Jumlah Keseluruhan</span>
+                  <strong id="co-final-total">RM0.00</strong>
+                </div>
+              </div>
+
+              <p class="co-ld-note" id="co-luckydraw-note"></p>
+
+              <button type="submit" class="btn-primary btn-full" id="btn-confirm-order">
+                SAHKAN TEMPAHAN SAYA
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- SUB-VIEW 3: DEMO CONFIRMATION -->
         <div id="demo-confirmation-stage" hidden>
-          <div class="confirmation-card">
-            <div class="confirm-badge">SIMULASI MOCKUP • DEMO SAHAJA</div>
-            <div class="confirm-icon" aria-hidden="true">✓</div>
-            <h2>Simulasi Tempahan Berjaya Dihantar!</h2>
-            <p class="lead-copy">
-              Terima kasih akak! Ini ialah paparan <strong>simulasi demo</strong> bagi aliran Order Sendiri. Tiada pembayaran sebenar diproses dan tiada pesanan sebenar dicipta dalam pangkalan data.
+          <div class="confirm-card">
+            <span class="confirm-tag">SIMULASI DEMO • TIADA PEMBAYARAN SEBENAR</span>
+            <div class="confirm-check" aria-hidden="true">✓</div>
+            <h2 class="step-heading">Simulasi Tempahan Diterima</h2>
+            <p class="supporting-lead">
+              Ini ialah paparan <strong>simulasi demo</strong> sahaja. Tiada pembayaran diproses dan tiada pesanan sebenar dicipta.
             </p>
 
             <div class="confirm-details" id="confirm-details"></div>
 
             <details class="tech-payload-details">
-              <summary>Lihat Struktur Payload Integrasi (ADDAR Store / OFS)</summary>
+              <summary>Struktur Payload Integrasi (ADDAR Store / OFS)</summary>
               <pre class="payload-code" id="confirm-payload-json"></pre>
             </details>
 
             <div class="confirm-actions">
-              <button type="button" class="btn-primary" id="btn-demo-back-shop">
+              <button type="button" class="btn-primary btn-full" id="btn-demo-back-shop">
                 Kembali ke Pakej Promosi
               </button>
-              <button type="button" class="btn-secondary-sm" id="btn-demo-restart">
+              <button type="button" class="btn-back-subtle" id="btn-demo-restart">
                 Mula Semula Dari Awal
               </button>
             </div>
@@ -540,28 +530,27 @@
 
   <footer class="site-footer">
     <div class="container">
-      <p class="footer-brand">ADDAR BEAUTY</p>
-      <p class="footer-meta">Promosi Tahun Baru 2027 • Khidmat Pelanggan WhatsApp: <span id="footer-wa-num"></span></p>
-      <p class="footer-disclaimer">Interactive Mockup Tempatan — Tiada transaksi atau penyimpanan data peribadi sebenar dilakukan.</p>
+      <img src="assets/addar-logo-dark.png" alt="ADDAR Beauty" class="footer-logo" width="52" height="52">
+      <p class="footer-meta">Promosi Tahun Baru ADDAR 2027 • WhatsApp: <span id="footer-wa-num"></span></p>
     </div>
   </footer>
 
   <!-- =================================================================
-       STICKY BOTTOM CART (Visible when >= 1 package selected in Shop)
+       ELEVATED FLOATING STICKY CART BAR (Sits safely ABOVE 64px Netlify badge!)
   ================================================================== -->
   <aside id="sticky-cart-bar" class="sticky-cart-bar" hidden aria-label="Ringkasan troli pilihan">
-    <div class="container sticky-cart-inner">
-      <div class="sticky-cart-info" aria-live="polite">
-        <p class="sticky-cart-count" id="sticky-cart-count">0 Pakej Dipilih</p>
-        <p class="sticky-cart-total" id="sticky-cart-total">Jumlah RM0.00</p>
+    <div class="sticky-cart-inner">
+      <div class="sticky-cart-meta" aria-live="polite">
+        <span class="sticky-cart-count" id="sticky-cart-count">0 Pakej Dipilih</span>
+        <strong class="sticky-cart-total" id="sticky-cart-total">RM0.00</strong>
       </div>
-      <button type="button" class="btn-primary btn-sticky-cta" id="btn-proceed-summary">
-        TERUSKAN TEMPAHAN
+      <button type="button" class="btn-primary btn-sticky-proceed" id="btn-proceed-summary">
+        TERUSKAN TEMPAHAN →
       </button>
     </div>
   </aside>
 
-  <!-- Floating WhatsApp Support Button (Available at every step) -->
+  <!-- Floating WhatsApp Support Button (Bottom-LEFT: zero overlap with bottom-right Netlify badge!) -->
   <a
     id="floating-wa"
     class="floating-wa"
@@ -573,7 +562,7 @@
     <svg class="icon-wa" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
       <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.33.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.8h-.01a9.88 9.88 0 0 1-5.04-1.38l-.36-.21-3.76.98 1-3.66-.24-.38a9.88 9.88 0 0 1-1.52-5.25c0-5.46 4.44-9.9 9.91-9.9 2.65 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.9-9.88 9.9Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"/>
     </svg>
-    <span>Perlukan Bantuan?</span>
+    <span class="floating-wa-text">Bantuan</span>
   </a>
 
   <!-- Confetti Layer -->

@@ -2,8 +2,8 @@
  * ==========================================================================
  * ADDAR BEAUTY — Konfigurasi Kempen & Copywriting (js/config/campaign.js)
  * ==========================================================================
- * Semua maklumat kempen, had minimum cabutan bertuah (dalam sen),
- * placeholder rasmi dan copywriting diasingkan di sini.
+ * Semua maklumat kempen, had minimum cabutan bertuah (dalam integer sen),
+ * dan copywriting persona Kak Lin diasingkan di sini.
  */
 
 window.ADDAR_CAMPAIGN = {
@@ -12,7 +12,6 @@ window.ADDAR_CAMPAIGN = {
   brand: {
     name: 'ADDAR Beauty',
     tagline: 'Penjagaan Kulit Pilihan Wanita Malaysia',
-    // Laluan gambar logo rasmi ADDAR Beauty
     logoImageUrl: 'assets/addar-logo-dark.png',
     logoLightImageUrl: 'assets/addar-logo-light.png',
     kakLinName: 'Kak Lin',
@@ -22,67 +21,70 @@ window.ADDAR_CAMPAIGN = {
   },
 
   luckyDraw: {
-    title: 'CABUTAN BERTUAH ADDAR 2027',
-    subheadline: 'Akak Berpeluang Menang Hadiah Istimewa!',
+    title: 'CABUTAN BERTUAH\nADDAR 2027',
     // Integer sen: RM100.00 = 10000 sen
     minSpendSen: 10000,
+    // Isi URL gambar poster/hadiah rasmi apabila tersedia. Jika kosong, komponen disembunyikan secara kemas.
     posterImageUrl: '',
-    posterPlaceholderTitle: 'Poster Rasmi Cabutan Bertuah ADDAR 2027',
-    posterPlaceholderNote: 'Ruang poster rasmi kempen (menunggu visual rasmi)',
     prizeImageUrl: '',
-    prizePlaceholderTitle: 'Gambar Hadiah Istimewa',
-    prizePlaceholderNote: 'Gambar dan senarai hadiah rasmi akan diumumkan kelak',
-    periodLabel: 'Tempoh Kempen',
-    periodValue: '[Tarikh Mula – Tarikh Tamat Akan Diumumkan]',
+    ticketAmount: 'RM100',
+    ticketUnit: 'SEBULAN',
+    ticketCaption: 'Minimum pembelian untuk peluang menyertai cabutan bertuah.',
     howToJoinSteps: [
-      'Pilih pakej ADDAR Beauty kegemaran akak dengan jumlah pembelian minimum RM100 dalam tempoh sebulan.',
-      'Teruskan tempahan sama ada secara Order Sendiri atau melalui bantuan Team Sales Kak Lin di WhatsApp.',
-      'Penyertaan akan direkodkan selepas tempahan dan pembayaran disahkan mengikut terma rasmi ADDAR Beauty.',
+      'Pilih produk kegemaran akak',
+      'Capai pembelian minimum RM100 sebulan',
+      'Sahkan tempahan dan pembayaran',
     ],
     verificationDisclaimer:
-      'Nota: Memilih pakej di halaman ini belum mengesahkan penyertaan. Penyertaan rasmi hanya disahkan selepas tempahan dan pembayaran disahkan mengikut terma rasmi ADDAR Beauty.',
+      'Kelayakan muktamad tertakluk kepada pengesahan tempahan dan pembayaran rasmi ADDAR Beauty. Caj penghantaran tidak termasuk dalam perkiraan RM100.',
     termsAccordion: [
       {
         title: 'Syarat Kelayakan Penyertaan',
         points: [
-          'Terbuka kepada pelanggan ADDAR Beauty yang mencapai pembelian minimum RM100 dalam tempoh sebulan sepanjang tempoh kempen.',
+          'Terbuka kepada pelanggan ADDAR Beauty yang mencapai pembelian minimum RM100 dalam tempoh sebulan.',
           'Caj penghantaran tidak termasuk dalam perkiraan jumlah minimum RM100.',
-          'Penyertaan hanya disahkan selepas pesanan sebenar disahkan oleh pihak ADDAR Beauty mengikut terma rasmi.',
-          '[Syarat tambahan rasmi akan dikemas kini apabila diumumkan.]',
+          'Memilih pakej di halaman ini belum mengesahkan penyertaan secara automatik. Penyertaan rasmi hanya disahkan selepas tempahan dan pembayaran disahkan oleh pihak ADDAR Beauty.',
         ],
       },
       {
-        title: 'Tempoh Kempen & Pengumuman Pemenang',
+        title: 'Maklumat Pengumuman & Terma Am',
         points: [
-          'Tempoh kempen: [Tarikh Mula – Tarikh Tamat Akan Diumumkan].',
-          'Tarikh cabutan dan pengumuman pemenang: [Akan Diumumkan Oleh Pihak ADDAR Beauty].',
-        ],
-      },
-      {
-        title: 'Maklumat Hadiah & Terma Am',
-        points: [
-          'Senarai hadiah rasmi dan nilai hadiah: [Akan Diumumkan Oleh Pihak ADDAR Beauty].',
-          'Pihak ADDAR Beauty berhak mengemas kini terma dan syarat rasmi dari semasa ke semasa.',
-          'Jika akak ada sebarang soalan, tekan sahaja butang "Perlukan Bantuan?" untuk bertanya terus kepada Kak Lin.',
+          'Maklumat lanjut berkaitan tempoh kempen dan pengumuman pemenang adalah tertakluk kepada pengumuman rasmi ADDAR Beauty.',
+          'Pihak ADDAR Beauty berhak mengemas kini terma dan syarat rasmi dari semasa ke semasa mengikut keperluan kempen.',
+          'Jika akak mempunyai sebarang soalan, akak boleh terus hubungi Kak Lin melalui WhatsApp.',
         ],
       },
     ],
   },
 
   copywriting: {
-    skipButton: 'Terus Lihat Promosi',
-    progressSteps: [
-      { id: 'greeting', label: 'Sapaan' },
-      { id: 'surprise', label: 'Kejutan' },
-      { id: 'luckydraw', label: 'Cabutan Bertuah' },
-      { id: 'shop', label: 'Pilih Pakej' },
-      { id: 'checkout', label: 'Tempahan' },
-    ],
+    skipButton: 'Lihat Promosi',
 
-    greeting: {
-      eyebrow: 'KHAS BUAT AKAK YANG PERNAH BERSAMA ADDAR BEAUTY',
-      headline: 'Assalamualaikum Akak Kesayangan Lin! ❤️',
-      paragraphs: [
+    step1: {
+      label: 'KHAS BUAT AKAK KESAYANGAN LIN',
+      headline: 'Assalamualaikum,\nAkak Kesayangan Lin! ❤️',
+      shortMessage:
+        'Rindunya Lin dekat akak! Dah lama Lin tak dengar khabar akak. Apa khabar akak sekarang ni? Sihat ke tu? 🥰',
+      wellbeingOptions: [
+        {
+          id: 'sihat',
+          label: 'Alhamdulillah, Sihat ❤️',
+          variant: 'primary',
+          reply:
+            'Alhamdulillah, lega Lin dengar! Semoga akak sentiasa diberikan kesihatan dan dimurahkan rezeki. ❤️',
+        },
+        {
+          id: 'kurang-sihat',
+          label: 'Kurang Sihat Sikit',
+          variant: 'secondary',
+          reply:
+            'Allahu, semoga akak dipermudahkan segala urusan dan diberikan kesembuhan. Jaga diri baik-baik tau kak. ❤️',
+        },
+      ],
+      continueBtn: 'Teruskan Bersama Lin',
+      expandableTitle: 'Baca Ucapan Penuh Kak Lin',
+      // Mengekalkan copywriting penghargaan panjang yang telah diluluskan
+      fullAppreciationParagraphs: [
         'RINDUNYAAA LIN DEKAT AKAK.. MASIH INGAT LIN LAGI TAK?',
         'Pejam celik dah lama Lin tak dengar khabar daripada akak. Apa khabar akak sekarang ni? Sihat ke tu?',
         'Walaupun dah lama akak tak membeli, Lin tetap menghargai kepercayaan dan sokongan yang pernah akak berikan kepada ADDAR Beauty.',
@@ -91,102 +93,83 @@ window.ADDAR_CAMPAIGN = {
         'Kalau akak perlukan panduan penjagaan kulit, jangan segan nak cari Lin semula tau. Lin sedia membantu akak. 🥰',
         'DAH LAMA TAK BERSAMA, JOM MULAKAN SEMULA PERJALANAN KECANTIKAN AKAK BERSAMA ADDAR!',
       ],
+    },
+
+    step2: {
       question: 'Macam mana keadaan kulit akak sekarang?',
-      hint: 'Tekan satu pilihan di bawah supaya Lin tahu perkembangan kulit akak.',
-      continueBtn: 'Lihat Kejutan Daripada Lin',
+      supporting: 'Lin nak tahu perkembangan kulit akak. Pilih jawapan yang paling sesuai ya.',
+      surpriseBridge:
+        'Terima kasih sebab sudi berkongsi dengan Lin. Sebenarnya Lin ada sesuatu yang istimewa untuk akak! 🤭',
+      continueBtn: 'Jom Tengok Kejutan Lin 🎁',
       skinOptions: [
         {
           id: 'semakin-cantik',
           emoji: '😍',
-          label: 'Alhamdulillah, semakin cantik.',
-          reply:
-            'Alhamdulillah, seronok sangat Lin dengar! Teruskan jaga rutin penjagaan kulit akak ya. Jom tengok kejutan istimewa yang Lin dah sediakan untuk akak hari ni.',
+          label: 'Alhamdulillah, semakin cantik',
+          reply: 'Alhamdulillah, seronok sangat Lin dengar! Teruskan jaga rutin penjagaan kulit akak ya.',
         },
         {
           id: 'masih-konsisten',
           emoji: '🥰',
-          label: 'Masih konsisten pakai ADDAR.',
-          reply:
-            'Rajinnya akak jaga rutin secara konsisten! Terima kasih sangat-sangat sebab terus percayakan ADDAR Beauty. Lin ada sediakan kejutan khas untuk akak.',
+          label: 'Masih konsisten pakai ADDAR',
+          reply: 'Rajinnya akak jaga rutin secara konsisten! Terima kasih sebab terus percayakan ADDAR Beauty.',
         },
         {
           id: 'masih-ada-masalah',
           emoji: '😔',
-          label: 'Masih ada masalah kulit.',
-          reply:
-            'Terima kasih sebab sudi berkongsi dengan Lin, kak. Jangan risau ya, setiap kulit perlukan perhatian yang lembut dan sesuai. Nanti akak boleh tengok pakej atau terus tanya team Lin untuk cadangan.',
+          label: 'Masih ada masalah kulit',
+          reply: 'Jangan risau ya kak, setiap kulit perlukan penjagaan yang lembut dan sesuai. Lin sedia bantu akak.',
         },
         {
           id: 'lama-tak-pakai',
           emoji: '🤭',
-          label: 'Dah lama tak pakai ADDAR.',
-          reply:
-            'Tak apa kak, Lin gembira sangat dapat berhubung semula dengan akak hari ni! Akak boleh mula perlahan-lahan semula ikut keselesaan kulit akak. Jom tengok kejutan yang Lin nak kongsikan.',
+          label: 'Dah lama tak pakai ADDAR',
+          reply: 'Tak apa kak, Lin gembira dapat berhubung semula dengan akak hari ni! Akak boleh mula perlahan-lahan semula.',
         },
       ],
     },
 
-    surprise: {
-      eyebrow: 'TANDA PENGHARGAAN DARIPADA KAK LIN',
-      headline: 'Lin Ada Kejutan Istimewa Untuk Akak!',
-      body: 'Sebagai tanda penghargaan atas sokongan dan kesetiaan akak selama ni, Lin dah sediakan sesuatu yang istimewa sempena tahun baru!',
-      buttonText: 'BUKA KEJUTAN SAYA',
-      tapHint: 'Tekan kotak hadiah ini atau butang di bawah',
+    step3: {
+      label: 'TANDA PENGHARGAAN DARIPADA LIN',
+      headline: 'Lin Ada Kejutan\nIstimewa Untuk Akak!',
+      message:
+        'Sebagai tanda terima kasih atas sokongan akak selama ni, Lin dah sediakan sesuatu yang istimewa khas untuk akak.',
+      buttonText: 'BUKA HADIAH SAYA 🎁',
+      tapHint: 'Tekan kotak hadiah atau butang di bawah',
     },
 
-    luckyDraw: {
-      paragraphs: [
-        'Haaa... Akak tahu tak?',
-        'Dengan pembelian minimum RM100 sebulan, akak berpeluang menyertai Cabutan Bertuah ADDAR 2027!',
-        'Sambil akak jaga kecantikan diri, mana tahu rezeki akak pula tahun ni!',
-      ],
-      buttonText: 'SAYA NAK PELUANG MENANG!',
+    step4: {
+      supporting:
+        'Haaa... Akak tahu tak?\n\nDengan pembelian minimum RM100 sebulan, akak berpeluang menyertai Cabutan Bertuah ADDAR 2027!',
+      buttonText: 'JOM LIHAT PROMOSI',
     },
 
-    softSelling: {
-      eyebrow: 'PAKEJ ISTIMEWA ADDAR BEAUTY 2027',
-      headline: 'Stok Skincare Akak Masih Ada Lagi Ke? 🤭',
-      paragraphs: [
-        'Kalau stok akak dah nak habis, memang cantik sangatlah masanya ni!',
-        'Sambil akak restock skincare kesayangan akak, akak juga berpeluang menyertai cabutan bertuah.',
-        'Lin dah sediakan beberapa pakej istimewa untuk akak pilih.',
-      ],
+    step5: {
+      headline: 'Stok Skincare Akak\nMasih Ada Lagi Ke? 🤭',
+      supporting: 'Kalau stok akak dah nak habis, inilah masa terbaik untuk restock!',
       askLinButton: 'Saya Nak Tanya Lin Dulu',
       sampleNote:
-        'Nota: Pakej di bawah menggunakan data sampel promosi sedia ada sementara menunggu senarai pakej rasmi Januari 2027.',
+        'Harga promosi belum termasuk caj penghantaran (jika berkenaan).',
     },
 
-    orderSummary: {
-      headline: 'Jom Semak Pilihan Akak Dulu!',
+    step6: {
+      headline: 'Ini Pilihan Akak ❤️',
       emptyTitle: 'Belum Ada Pakej Dipilih',
-      emptyDesc: 'Akak belum memilih sebarang pakej lagi. Jom lihat pakej promosi istimewa yang Lin sediakan.',
+      emptyDesc: 'Akak belum memilih sebarang pakej lagi. Jom lihat pakej promosi yang Lin sediakan.',
       emptyCta: 'Lihat Pakej Promosi',
     },
 
-    checkoutMethod: {
-      headline: 'Akak Nak Order Macam Mana? 🥰',
-      subheadline:
-        'Akak boleh terus buat tempahan sendiri atau kalau akak perlukan bantuan, team Lin sentiasa bersedia untuk membantu akak.',
+    step7: {
+      headline: 'Akak Nak Order\nMacam Mana?',
+      supporting: 'Pilih cara yang paling mudah dan selesa untuk akak.',
       optionA: {
         title: 'Saya Nak Order Sendiri',
-        description:
-          'Mudah dan cepat! Akak boleh terus isi maklumat penghantaran dan pilih cara pembayaran sendiri.',
-        benefits: [
-          'Tak perlu tunggu balasan',
-          'Pilih pembayaran sendiri',
-          'Teruskan tempahan pada bila-bila masa',
-        ],
+        description: 'Isi maklumat penghantaran dan pilih cara pembayaran sendiri.',
         buttonText: 'ORDER SENDIRI',
       },
       optionB: {
         title: 'Saya Nak Team Sales Bantu',
-        description:
-          'Masih ada pertanyaan atau perlukan bantuan? Team Lin boleh bantu akak uruskan tempahan secara personal.',
-        benefits: [
-          'Boleh bertanya tentang produk',
-          'Bantuan pemilihan pakej',
-          'Dibantu oleh Team Sales',
-        ],
+        description: 'Team Lin akan bantu akak uruskan tempahan melalui WhatsApp.',
         buttonText: 'CHAT TEAM SALES',
       },
     },

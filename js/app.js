@@ -1,10 +1,11 @@
 /**
  * ==========================================================================
- * ADDAR BEAUTY 2027 — Main Application Controller (js/app.js)
+ * ADDAR BEAUTY NEW YEAR 2027 — Boutique Interactive Controller (js/app.js)
  * ==========================================================================
- * Mengurus aliran progressive disclosure (Sapaan -> Kejutan -> Cabutan Bertuah
- * -> Pilih Pakej -> Tempahan [Order Summary -> Flow A Self Checkout / Flow B WhatsApp]),
- * simpanan cart, pengiraan integer sen, dan integrasi event analytics.
+ * 7-Step Progressive Disclosure Flow:
+ *   greeting -> skincheck -> surprise -> luckydraw -> shop -> checkout (summary/self/confirmation)
+ * Supports browser Back navigation (history.pushState / popstate),
+ * cart persistence, double-tap protection, integer-sen math, and local analytics.
  */
 
 (function () {
@@ -17,37 +18,36 @@
   const ANALYTICS = window.AddarAnalytics;
   const CHECKOUT = window.AddarCheckout;
 
-  const CART_STORAGE_KEY = 'addar_2027_cart_v2';
-  const SKIN_STORAGE_KEY = 'addar_2027_skin_v2';
-
-  const STEP_ORDER = ['greeting', 'surprise', 'luckydraw', 'shop', 'checkout'];
+  const CART_KEY = 'addar_2027_cart_v3';
+  const SKIN_KEY = 'addar_2027_skin_v3';
+  const WELLBEING_KEY = 'addar_2027_wellbeing_v3';
 
   const state = {
     currentStep: 'greeting',
-    maxReachedIndex: 0,
-    selectedSkinId: sessionStorage.getItem(SKIN_STORAGE_KEY) || null,
-    activeCategory: 'semua',
-    cart: {}, // { [packageId]: { qty: number, shades: string[] } }
-    thresholdReachedLogged: false,
     checkoutSubView: 'summary', // 'summary' | 'self' | 'confirmation'
+    selectedWellbeingId: sessionStorage.getItem(WELLBEING_KEY) || null,
+    selectedSkinId: sessionStorage.getItem(SKIN_KEY) || null,
+    activeCategory: 'semua',
+    cart: {},
+    thresholdReachedLogged: false,
     selectedPaymentMethod: 'online',
     selectedState: '',
     shareSkinInWhatsApp: false,
+    lastCartActionAt: 0,
   };
 
-  // Helper utilities
   const $ = (sel) => document.querySelector(sel);
   const formatRM = (sen) => 'RM' + (sen / 100).toFixed(2);
   const prefersReducedMotion = () =>
     window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // =========================================================================
-  // 1. CART INITIALIZATION & PERSISTENCE (NEVER LOST ON BACK NAVIGATION)
+  // 1. CART INITIALIZATION & PERSISTENCE
   // =========================================================================
   function initCart() {
     let saved = {};
     try {
-      saved = JSON.parse(sessionStorage.getItem(CART_STORAGE_KEY) || '{}');
+      saved = JSON.parse(sessionStorage.getItem(CART_KEY) || '{}');
     } catch (_) {
       saved = {};
     }
@@ -55,10 +55,10 @@
     PRODUCTS.packages.forEach((pkg) => {
       const existing = saved[pkg.packageId];
       const qty = existing && Number.isInteger(existing.qty) && existing.qty >= 0 ? existing.qty : 0;
-      const neededUnits = pkg.isFoundation ? Math.max(1, qty) * pkg.foundationUnitsPerPack : 0;
+      const units = pkg.isFoundation ? Math.max(1, qty) * pkg.foundationUnitsPerPack : 0;
       const shades = [];
       if (pkg.isFoundation) {
-        for (let i = 0; i < neededUnits; i++) {
+        for (let i = 0; i < units; i++) {
           const prev = existing && Array.isArray(existing.shades) ? existing.shades[i] : null;
           shades.push(prev === 'MEDIUM' ? 'MEDIUM' : 'LIGHT');
         }
@@ -69,7 +69,7 @@
 
   function saveCart() {
     try {
-      sessionStorage.setItem(CART_STORAGE_KEY, JSON.stringify(state.cart));
+      sessionStorage.setItem(CART_KEY, JSON.stringify(state.cart));
     } catch (_) {
       // Ignore storage quota issues
     }
@@ -78,13 +78,9 @@
   function syncFoundationShades(pkg) {
     if (!pkg.isFoundation) return;
     const entry = state.cart[pkg.packageId];
-    const targetUnits = Math.max(1, entry.qty) * pkg.foundationUnitsPerPack;
-    while (entry.shades.length < targetUnits) {
-      entry.shades.push('LIGHT');
-    }
-    if (entry.shades.length > targetUnits) {
-      entry.shades.length = targetUnits;
-    }
+    const target = Math.max(1, entry.qty) * pkg.foundationUnitsPerPack;
+    while (entry.shades.length < target) entry.shades.push('LIGHT');
+    if (entry.shades.length > target) entry.shades.length = target;
   }
 
   function getSelectedItems() {
@@ -102,123 +98,119 @@
 
   function getCartTotals() {
     const items = getSelectedItems();
-    const totalPackages = items.reduce((sum, i) => sum + i.qty, 0);
-    const subtotalSen = items.reduce((sum, i) => sum + i.pkg.priceSen * i.qty, 0);
+    const totalPackages = items.reduce((s, i) => s + i.qty, 0);
+    const subtotalSen = items.reduce((s, i) => s + i.pkg.priceSen * i.qty, 0);
     return { items, totalPackages, subtotalSen };
   }
 
   // =========================================================================
-  // 2. HYDRATE STATIC CONTENT FROM MODULAR CONFIGS
+  // 2. HYDRATE STATIC CONTENT FROM CONFIG
   // =========================================================================
-  function hydrateStaticContent() {
-    // Brand Logo (replace fallback emblem + text with official logo)
-    if (CAMPAIGN.brand.logoImageUrl) {
-      const lockup = $('#btn-brand-home');
-      lockup.innerHTML =
-        '<img class="brand-logo-img" src="' +
-        CAMPAIGN.brand.logoImageUrl +
-        '" alt="' +
-        CAMPAIGN.brand.name +
-        '">';
-    }
-
-    // Header & Floating WhatsApp
+  function hydrateContent() {
+    $('#header-logo').src = CAMPAIGN.brand.logoImageUrl;
     $('#btn-skip-promo').textContent = CAMPAIGN.copywriting.skipButton;
+
     const enquiryUrl = WHATSAPP.buildEnquiryUrl();
     $('#floating-wa').href = enquiryUrl;
     $('#btn-ask-lin-first').href = enquiryUrl;
     $('#footer-wa-num').textContent = WHATSAPP.displayNumber;
 
-    // Step 1 & 2: Greeting
-    const g = CAMPAIGN.copywriting.greeting;
-    $('#g-eyebrow').textContent = g.eyebrow;
-    $('#g-headline').textContent = g.headline;
-    $('#g-paragraphs').innerHTML = g.paragraphs.map((p) => '<p>' + p + '</p>').join('');
-    $('#g-portrait').src = CAMPAIGN.brand.kakLinPortrait;
-    $('#g-consultant-name').textContent = CAMPAIGN.brand.kakLinName;
-    $('#g-consultant-title').textContent = CAMPAIGN.brand.kakLinTitle;
-    $('#g-question').textContent = g.question;
-    $('#g-hint').textContent = g.hint;
-    $('#btn-to-surprise').textContent = g.continueBtn;
-
-    // Step 3: Surprise
-    const s = CAMPAIGN.copywriting.surprise;
-    $('#s-eyebrow').textContent = s.eyebrow;
-    $('#s-headline').textContent = s.headline;
-    $('#s-body').textContent = s.body;
-    $('#btn-open-gift').textContent = s.buttonText;
-    $('#s-gift-img').src = CAMPAIGN.brand.giftBoxImage;
-    $('#s-tap-hint').textContent = s.tapHint;
-
-    // Step 4: Lucky Draw
-    const ld = CAMPAIGN.luckyDraw;
-    $('#ld-title').textContent = ld.title;
-    $('#ld-subheadline').textContent = ld.subheadline;
-    $('#ld-paragraphs').innerHTML = CAMPAIGN.copywriting.luckyDraw.paragraphs
-      .map((p) => '<p class="lead-copy">' + p + '</p>')
+    // Step 1
+    const s1 = CAMPAIGN.copywriting.step1;
+    $('#s1-label').textContent = s1.label;
+    $('#s1-headline').textContent = s1.headline;
+    $('#s1-portrait').src = CAMPAIGN.brand.kakLinPortrait;
+    $('#s1-consultant-name').textContent = CAMPAIGN.brand.kakLinName;
+    $('#s1-consultant-title').textContent = CAMPAIGN.brand.kakLinTitle;
+    $('#s1-short-msg').textContent = s1.shortMessage;
+    $('#btn-to-skincheck').textContent = s1.continueBtn + ' →';
+    $('#s1-expand-title').textContent = s1.expandableTitle;
+    $('#s1-full-copy').innerHTML = s1.fullAppreciationParagraphs
+      .map((p) => '<p>' + p + '</p>')
       .join('');
-    $('#ld-period-label').textContent = ld.periodLabel;
-    $('#ld-period-value').textContent = ld.periodValue;
-    $('#ld-disclaimer').textContent = ld.verificationDisclaimer;
-    $('#btn-want-to-win').textContent = CAMPAIGN.copywriting.luckyDraw.buttonText;
 
-    renderPlaceholderSlot(
-      $('#ld-poster-slot'),
-      ld.posterImageUrl,
-      ld.posterPlaceholderTitle,
-      ld.posterPlaceholderNote
-    );
-    renderPlaceholderSlot(
-      $('#ld-prize-slot'),
-      ld.prizeImageUrl,
-      ld.prizePlaceholderTitle,
-      ld.prizePlaceholderNote
-    );
+    // Step 2
+    const s2 = CAMPAIGN.copywriting.step2;
+    $('#s2-question').textContent = s2.question;
+    $('#s2-supporting').textContent = s2.supporting;
+    $('#s2-bridge-text').textContent = s2.surpriseBridge;
+    $('#btn-to-surprise').textContent = s2.continueBtn;
 
-    $('#ld-join-steps').innerHTML = ld.howToJoinSteps.map((step) => '<li>' + step + '</li>').join('');
-    $('#ld-terms-list').innerHTML = ld.termsAccordion
+    // Step 3
+    const s3 = CAMPAIGN.copywriting.step3;
+    $('#s3-label').textContent = s3.label;
+    $('#s3-headline').textContent = s3.headline;
+    $('#s3-message').textContent = s3.message;
+    $('#s3-gift-img').src = CAMPAIGN.brand.giftBoxImage;
+    $('#btn-open-gift').textContent = s3.buttonText;
+    $('#s3-tap-hint').textContent = s3.tapHint;
+
+    // Step 4 — Cabutan Bertuah (No empty placeholders!)
+    const ld = CAMPAIGN.luckyDraw;
+    $('#s4-title').textContent = ld.title;
+    $('#s4-supporting').textContent = CAMPAIGN.copywriting.step4.supporting;
+    $('#s4-ticket-amount').textContent = ld.ticketAmount;
+    $('#s4-ticket-unit').textContent = ld.ticketUnit;
+    $('#s4-ticket-caption').textContent = ld.ticketCaption;
+    $('#s4-steps').innerHTML = ld.howToJoinSteps.map((st) => '<li>' + st + '</li>').join('');
+    $('#s4-disclaimer').textContent = ld.verificationDisclaimer;
+    $('#btn-want-to-win').textContent = CAMPAIGN.copywriting.step4.buttonText;
+
+    // Gracefully show official poster/prize ONLY if URLs exist
+    const mediaImages = [];
+    if (ld.posterImageUrl) {
+      mediaImages.push('<img src="' + ld.posterImageUrl + '" alt="Poster Rasmi Cabutan Bertuah ADDAR 2027" loading="lazy">');
+    }
+    if (ld.prizeImageUrl) {
+      mediaImages.push('<img src="' + ld.prizeImageUrl + '" alt="Hadiah Cabutan Bertuah ADDAR 2027" loading="lazy">');
+    }
+    const mediaWrap = $('#s4-official-media');
+    if (mediaImages.length > 0) {
+      mediaWrap.innerHTML = mediaImages.join('');
+      mediaWrap.hidden = false;
+    } else {
+      mediaWrap.hidden = true;
+    }
+
+    $('#s4-terms-list').innerHTML = ld.termsAccordion
       .map(
         (acc) =>
           '<details>' +
           '<summary>' +
           acc.title +
           '</summary>' +
-          '<div class="accordion-body"><ul>' +
+          '<div class="terms-body"><ul>' +
           acc.points.map((pt) => '<li>' + pt + '</li>').join('') +
           '</ul></div>' +
           '</details>'
       )
       .join('');
 
-    // Step 5: Soft Selling
-    const ss = CAMPAIGN.copywriting.softSelling;
-    $('#shop-eyebrow').textContent = ss.eyebrow;
-    $('#shop-headline').textContent = ss.headline;
-    $('#shop-paragraphs').innerHTML = ss.paragraphs.map((p) => '<p>' + p + '</p>').join('');
-    $('#shop-ask-lin-label').textContent = ss.askLinButton;
-    $('#shop-sample-note').textContent = ss.sampleNote;
+    // Step 5
+    const s5 = CAMPAIGN.copywriting.step5;
+    $('#s5-headline').textContent = s5.headline;
+    $('#s5-supporting').textContent = s5.supporting;
+    $('#s5-ask-lin-label').textContent = s5.askLinButton;
+    $('#s5-sample-note').textContent = s5.sampleNote;
 
-    // Step 7 & 8: Order Summary & Checkout Method
-    const os = CAMPAIGN.copywriting.orderSummary;
-    $('#summary-headline').textContent = os.headline;
-    $('#empty-cart-title').textContent = os.emptyTitle;
-    $('#empty-cart-desc').textContent = os.emptyDesc;
-    $('#btn-empty-back-shop').textContent = os.emptyCta;
+    // Step 6 & 7
+    const s6 = CAMPAIGN.copywriting.step6;
+    $('#s6-headline').textContent = s6.headline;
+    $('#empty-cart-title').textContent = s6.emptyTitle;
+    $('#empty-cart-desc').textContent = s6.emptyDesc;
+    $('#btn-empty-back-shop').textContent = s6.emptyCta;
 
-    const cm = CAMPAIGN.copywriting.checkoutMethod;
-    $('#method-headline').textContent = cm.headline;
-    $('#method-subheadline').textContent = cm.subheadline;
-    $('#opt-a-title').textContent = cm.optionA.title;
-    $('#opt-a-desc').textContent = cm.optionA.description;
-    $('#opt-a-benefits').innerHTML = cm.optionA.benefits.map((b) => '<li>' + b + '</li>').join('');
-    $('#btn-choose-self').textContent = cm.optionA.buttonText;
+    const s7 = CAMPAIGN.copywriting.step7;
+    $('#s7-headline').textContent = s7.headline;
+    $('#s7-supporting').textContent = s7.supporting;
+    $('#opt-a-title').textContent = s7.optionA.title;
+    $('#opt-a-desc').textContent = s7.optionA.description;
+    $('#btn-choose-self').textContent = s7.optionA.buttonText;
+    $('#opt-b-title').textContent = s7.optionB.title;
+    $('#opt-b-desc').textContent = s7.optionB.description;
+    $('#btn-choose-wa').textContent = s7.optionB.buttonText;
 
-    $('#opt-b-title').textContent = cm.optionB.title;
-    $('#opt-b-desc').textContent = cm.optionB.description;
-    $('#opt-b-benefits').innerHTML = cm.optionB.benefits.map((b) => '<li>' + b + '</li>').join('');
-    $('#btn-choose-wa').textContent = cm.optionB.buttonText;
-
-    // Self Checkout: States & Payment Methods
+    // Self-checkout states & COD policy
     const stateSelect = $('#co-state');
     SHIPPING.states.forEach((st) => {
       const opt = document.createElement('option');
@@ -230,34 +222,15 @@
     $('#cod-policy-title').textContent = SHIPPING.codPolicy.title;
     $('#cod-policy-summary').textContent = SHIPPING.codPolicy.summary;
     $('#cod-policy-checkbox-label').textContent = SHIPPING.codPolicy.checkboxLabel;
-
     renderPaymentOptions();
   }
 
-  function renderPlaceholderSlot(container, imgUrl, title, note) {
-    if (imgUrl) {
-      container.classList.add('has-image');
-      container.innerHTML = '<img src="' + imgUrl + '" alt="' + title + '">';
-    } else {
-      container.innerHTML =
-        '<p class="placeholder-title">' +
-        title +
-        '</p>' +
-        '<figcaption class="placeholder-note">' +
-        note +
-        '</figcaption>';
-    }
-  }
-
   // =========================================================================
-  // 3. STEP NAVIGATION & PROGRESS INDICATOR
+  // 3. NAVIGATION + BROWSER BACK BUTTON SUPPORT
   // =========================================================================
   function goToStep(stepId, options) {
     const opts = options || {};
-    const targetIdx = STEP_ORDER.indexOf(stepId);
-    if (targetIdx < 0) return;
 
-    // Track abandonment if user leaves Self Checkout without submitting
     if (
       state.currentStep === 'checkout' &&
       state.checkoutSubView === 'self' &&
@@ -272,31 +245,31 @@
     }
 
     state.currentStep = stepId;
-    if (targetIdx > state.maxReachedIndex) {
-      state.maxReachedIndex = targetIdx;
-    }
+    const subView = opts.subView || 'summary';
 
     document.querySelectorAll('.step-view').forEach((sec) => {
       sec.hidden = sec.dataset.step !== stepId;
     });
 
-    // Update header skip button visibility
+    // Hide unnecessary header button during shop & checkout
     $('#btn-skip-promo').hidden = stepId === 'shop' || stepId === 'checkout';
-
-    renderProgressNav();
 
     if (stepId === 'luckydraw') {
       ANALYTICS.track('lucky_draw_viewed');
     } else if (stepId === 'shop') {
-      renderCategories();
+      renderCategoryPills();
       renderProducts();
-      updateShopProgress();
+      updateShopTracker();
       ANALYTICS.track('product_viewed', { category: state.activeCategory });
     } else if (stepId === 'checkout') {
-      setCheckoutSubView(opts.subView || 'summary');
+      setCheckoutSubView(subView, { skipHistory: true });
     }
 
     updateStickyCart();
+
+    if (!opts.skipHistory && window.history && window.history.pushState) {
+      window.history.pushState({ step: stepId, subView }, '', '#' + stepId);
+    }
 
     if (!opts.skipScroll) {
       window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
@@ -304,95 +277,55 @@
     }
   }
 
-  function renderProgressNav() {
-    const list = $('#journey-steps');
-    if (!list) return;
-    const currentIdx = STEP_ORDER.indexOf(state.currentStep);
-    list.innerHTML = CAMPAIGN.copywriting.progressSteps
-      .map((st, idx) => {
-        const isActive = idx === currentIdx;
-        const isDone = idx < currentIdx;
-        const canClick = idx <= state.maxReachedIndex || st.id === 'shop';
-        return (
-          '<li class="journey-step' +
-          (isActive ? ' is-active' : '') +
-          (isDone ? ' is-done' : '') +
-          '">' +
-          '<button type="button" class="step-btn" data-nav-step="' +
-          st.id +
-          '"' +
-          (canClick ? '' : ' disabled') +
-          (isActive ? ' aria-current="step"' : '') +
-          '>' +
-          '<span class="step-num">' +
-          (isDone ? '✓' : idx + 1) +
-          '</span>' +
-          '<span>' +
-          st.label +
-          '</span>' +
-          '</button>' +
-          '</li>'
-        );
-      })
-      .join('');
-
-    list.querySelectorAll('[data-nav-step]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const dest = btn.dataset.navStep;
-        if (dest === 'checkout') {
-          goToStep('checkout', { subView: 'summary' });
-        } else {
-          goToStep(dest);
-        }
-      });
-    });
-  }
+  window.addEventListener('popstate', (event) => {
+    const data = event.state;
+    if (data && data.step) {
+      goToStep(data.step, { subView: data.subView, skipHistory: true });
+    } else {
+      goToStep('greeting', { skipHistory: true });
+    }
+  });
 
   // =========================================================================
-  // 4. STEP 1 & 2 — GREETING INTERACTION
+  // 4. STEP 1 — WELLBEING GREETING BUTTONS
   // =========================================================================
-  function renderSkinChoices() {
-    const container = $('#skin-choices');
-    container.innerHTML = CAMPAIGN.copywriting.greeting.skinOptions
+  function renderWellbeingButtons() {
+    const container = $('#wellbeing-actions');
+    container.innerHTML = CAMPAIGN.copywriting.step1.wellbeingOptions
       .map((opt) => {
-        const selected = state.selectedSkinId === opt.id;
+        const selected = state.selectedWellbeingId === opt.id;
+        const cls = opt.variant === 'primary' ? 'btn-primary' : 'btn-blush';
         return (
-          '<button type="button" class="skin-card' +
+          '<button type="button" class="' +
+          cls +
+          ' wellbeing-btn' +
           (selected ? ' is-selected' : '') +
-          '" data-skin-id="' +
+          '" data-wellbeing-id="' +
           opt.id +
           '" aria-pressed="' +
           selected +
           '">' +
-          '<span class="skin-emoji" aria-hidden="true">' +
-          opt.emoji +
-          '</span>' +
-          '<span class="skin-text">' +
           opt.label +
-          '</span>' +
-          '<span class="skin-check" aria-hidden="true">✓</span>' +
           '</button>'
         );
       })
       .join('');
 
-    container.querySelectorAll('.skin-card').forEach((btn) => {
-      btn.addEventListener('click', () => handleSkinChoice(btn.dataset.skinId));
+    container.querySelectorAll('.wellbeing-btn').forEach((btn) => {
+      btn.addEventListener('click', () => handleWellbeingSelect(btn.dataset.wellbeingId));
     });
   }
 
-  function handleSkinChoice(skinId) {
-    state.selectedSkinId = skinId;
-    sessionStorage.setItem(SKIN_STORAGE_KEY, skinId);
-
-    // Privacy rule: Do NOT send the customer's skin condition answer in analytics!
+  function handleWellbeingSelect(id) {
+    state.selectedWellbeingId = id;
+    sessionStorage.setItem(WELLBEING_KEY, id);
     ANALYTICS.track('greeting_answered');
+    renderWellbeingButtons();
 
-    renderSkinChoices();
-    const opt = CAMPAIGN.copywriting.greeting.skinOptions.find((o) => o.id === skinId);
+    const opt = CAMPAIGN.copywriting.step1.wellbeingOptions.find((o) => o.id === id);
     if (opt) {
-      $('#kak-lin-reply-text').textContent = opt.reply;
-      const box = $('#kak-lin-reply-box');
+      $('#s1-reply-text').textContent = opt.reply;
+      const box = $('#s1-reply-box');
       box.hidden = false;
       box.scrollIntoView({
         behavior: prefersReducedMotion() ? 'auto' : 'smooth',
@@ -402,77 +335,123 @@
   }
 
   // =========================================================================
-  // 5. STEP 3 — GIFT OPENING & SUBTLE GOLD CONFETTI
+  // 5. STEP 2 — SKIN CHECK CARDS
   // =========================================================================
-  function launchGoldConfetti() {
+  function renderSkinCards() {
+    const container = $('#skin-cards');
+    container.innerHTML = CAMPAIGN.copywriting.step2.skinOptions
+      .map((opt) => {
+        const selected = state.selectedSkinId === opt.id;
+        return (
+          '<button type="button" class="skin-option-card' +
+          (selected ? ' is-selected' : '') +
+          '" data-skin-id="' +
+          opt.id +
+          '" aria-pressed="' +
+          selected +
+          '">' +
+          '<span class="skin-emoji" aria-hidden="true">' +
+          opt.emoji +
+          '</span>' +
+          '<span class="skin-label">' +
+          opt.label +
+          '</span>' +
+          '<span class="skin-dot" aria-hidden="true">✓</span>' +
+          '</button>'
+        );
+      })
+      .join('');
+
+    container.querySelectorAll('.skin-option-card').forEach((btn) => {
+      btn.addEventListener('click', () => handleSkinSelect(btn.dataset.skinId));
+    });
+  }
+
+  function handleSkinSelect(id) {
+    state.selectedSkinId = id;
+    sessionStorage.setItem(SKIN_KEY, id);
+    // Privacy rule: Do NOT send skin condition answer to analytics!
+    ANALYTICS.track('greeting_answered');
+    renderSkinCards();
+
+    const opt = CAMPAIGN.copywriting.step2.skinOptions.find((o) => o.id === id);
+    if (opt) {
+      $('#s2-reply-text').textContent = opt.reply;
+      const box = $('#s2-reply-box');
+      box.hidden = false;
+      box.scrollIntoView({
+        behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+        block: 'nearest',
+      });
+    }
+  }
+
+  // =========================================================================
+  // 6. STEP 3 — GIFT BOX OPENING & SHORT GOLD CONFETTI
+  // =========================================================================
+  function triggerGoldConfetti() {
     if (prefersReducedMotion()) return;
     const layer = $('#confetti-layer');
-    const colors = ['#D4AF37', '#F2D57E', '#B91C1C', '#E8C563', '#FFF5F5'];
-    for (let i = 0; i < 36; i++) {
-      const piece = document.createElement('span');
-      piece.className = 'confetti-piece';
-      piece.style.left = Math.random() * 96 + 2 + '%';
-      piece.style.backgroundColor = colors[i % colors.length];
-      piece.style.animationDelay = (Math.random() * 0.35).toFixed(2) + 's';
-      piece.style.setProperty('--dur', (1.5 + Math.random() * 0.9).toFixed(2) + 's');
-      piece.style.setProperty('--drift', (Math.random() * 90 - 45).toFixed(0) + 'px');
-      layer.appendChild(piece);
-      setTimeout(() => piece.remove(), 2600);
+    const colors = ['#C9A45C', '#F5E7C8', '#A60D24', '#DFC07A', '#FFF0F1'];
+    for (let i = 0; i < 32; i++) {
+      const p = document.createElement('span');
+      p.className = 'confetti-piece';
+      p.style.left = Math.random() * 94 + 3 + '%';
+      p.style.backgroundColor = colors[i % colors.length];
+      p.style.animationDelay = (Math.random() * 0.25).toFixed(2) + 's';
+      p.style.setProperty('--dur', (1.3 + Math.random() * 0.7).toFixed(2) + 's');
+      p.style.setProperty('--drift', (Math.random() * 80 - 40).toFixed(0) + 'px');
+      layer.appendChild(p);
+      setTimeout(() => p.remove(), 2200);
     }
   }
 
   function handleOpenGift() {
     ANALYTICS.track('gift_opened');
-    const btn = $('#gift-box-btn');
-    btn.classList.add('is-opening');
-    launchGoldConfetti();
-
+    const trigger = $('#gift-trigger');
+    trigger.classList.add('is-opening');
+    triggerGoldConfetti();
     setTimeout(
       () => {
-        btn.classList.remove('is-opening');
+        trigger.classList.remove('is-opening');
         goToStep('luckydraw');
       },
-      prefersReducedMotion() ? 60 : 520
+      prefersReducedMotion() ? 60 : 440
     );
   }
 
   // =========================================================================
-  // 6. STEP 5 & 6 — CATEGORIES, PRODUCT SELECTION & PROGRESS BAR
+  // 7. STEP 5 — COMPACT PILLS, PRODUCTS, TRACKER & ELEVATED STICKY CART
   // =========================================================================
-  function renderCategories() {
-    const grid = $('#category-cards');
-    grid.innerHTML = PRODUCTS.categories
+  function renderCategoryPills() {
+    const ordered = [
+      { id: 'semua', label: 'Semua' },
+      ...PRODUCTS.categories.filter((c) => c.id !== 'semua'),
+    ];
+    const bar = $('#category-pills');
+    bar.innerHTML = ordered
       .map((cat) => {
         const active = state.activeCategory === cat.id;
         return (
-          '<button type="button" class="cat-card' +
+          '<button type="button" class="cat-pill' +
           (active ? ' is-active' : '') +
           '" data-cat-id="' +
           cat.id +
           '" aria-pressed="' +
           active +
           '">' +
-          '<img src="' +
-          cat.image +
-          '" alt="" width="64" height="64">' +
-          '<span>' +
           cat.label +
-          '</span>' +
           '</button>'
         );
       })
       .join('');
 
-    grid.querySelectorAll('.cat-card').forEach((btn) => {
+    bar.querySelectorAll('.cat-pill').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.activeCategory = btn.dataset.catId;
         ANALYTICS.track('product_category_selected', { category: state.activeCategory });
-        renderCategories();
+        renderCategoryPills();
         renderProducts();
-        $('#products-anchor').scrollIntoView({
-          behavior: prefersReducedMotion() ? 'auto' : 'smooth',
-          block: 'start',
-        });
       });
     });
   }
@@ -485,13 +464,14 @@
     return PRODUCTS.packages.filter((p) => p.category === state.activeCategory);
   }
 
-  function renderProducts() {
-    const catObj = PRODUCTS.categories.find((c) => c.id === state.activeCategory);
-    $('#active-category-heading').textContent =
-      state.activeCategory === 'semua'
-        ? 'Semua Pakej Promosi'
-        : 'Pakej ' + (catObj ? catObj.label : '');
+  function formatFreeGiftTag(pkg) {
+    if (!pkg.freeGifts || pkg.freeGifts.length === 0) return '';
+    const match = pkg.freeGifts[0].match(/(\d+)\s*unit/i);
+    const label = match ? 'PERCUMA ' + match[1] + ' UNIT' : 'PERCUMA';
+    return '<span class="promo-gift-tag">🎁 ' + label + '</span>';
+  }
 
+  function renderProducts() {
     const list = getFilteredPackages();
     const grid = $('#products-grid');
 
@@ -501,14 +481,6 @@
         const qty = entry.qty;
         const isSelected = qty > 0;
 
-        const freeGiftHtml =
-          pkg.freeGifts && pkg.freeGifts.length > 0
-            ? '<ul class="free-gifts-list">' +
-              pkg.freeGifts.map((g) => '<li>🎁 ' + g + '</li>').join('') +
-              '</ul>'
-            : '';
-
-        // Foundation per-unit shade selector
         let shadesHtml = '';
         if (pkg.isFoundation) {
           syncFoundationShades(pkg);
@@ -519,7 +491,7 @@
             const currentVal = entry.shades[i] || 'LIGHT';
             const unitLabel = unitCount > 1 ? 'Warna Unit ' + (i + 1) : 'Pilihan Warna';
             rows.push(
-              '<div class="shade-unit-row">' +
+              '<div class="shade-row">' +
                 '<label for="' +
                 selId +
                 '">' +
@@ -549,43 +521,39 @@
             );
           }
           shadesHtml =
-            '<div class="shades-box">' +
-            '<p class="shades-title">Pilih Warna Foundation Green Tea:</p>' +
+            '<div class="shades-panel">' +
+            '<p class="shades-heading">Warna Foundation Green Tea:</p>' +
             rows.join('') +
             '</div>';
         }
 
         const controlsHtml = isSelected
-          ? '<div class="qty-control-row">' +
+          ? '<div class="qty-bar">' +
             '<div class="qty-stepper">' +
             '<button type="button" class="qty-btn" data-cart-action="dec" data-pkg-id="' +
             pkg.packageId +
             '" aria-label="Kurangkan kuantiti ' +
             pkg.productName +
-            ' ' +
-            pkg.packageName +
             '">−</button>' +
-            '<span class="qty-count">' +
+            '<span class="qty-num">' +
             qty +
             '</span>' +
             '<button type="button" class="qty-btn" data-cart-action="inc" data-pkg-id="' +
             pkg.packageId +
             '" aria-label="Tambahkan kuantiti ' +
             pkg.productName +
-            ' ' +
-            pkg.packageName +
             '">+</button>' +
             '</div>' +
             '<div class="qty-right">' +
-            '<span class="qty-subtotal">' +
+            '<span class="qty-sub">' +
             formatRM(pkg.priceSen * qty) +
             '</span>' +
-            '<button type="button" class="btn-remove-inline" data-cart-action="remove" data-pkg-id="' +
+            '<button type="button" class="btn-remove-sm" data-cart-action="remove" data-pkg-id="' +
             pkg.packageId +
             '">Buang</button>' +
             '</div>' +
             '</div>'
-          : '<button type="button" class="btn-add-pkg" data-cart-action="add" data-pkg-id="' +
+          : '<button type="button" class="btn-primary btn-full" data-cart-action="add" data-pkg-id="' +
             pkg.packageId +
             '">NAK PAKEJ INI</button>';
 
@@ -599,22 +567,22 @@
           '" alt="' +
           pkg.imageAlt +
           '" loading="lazy" width="768" height="512">' +
-          '<span class="pkg-tag">' +
-          pkg.packageName +
+          '<span class="pkg-pill">' +
+          pkg.packageName.toUpperCase() +
           '</span>' +
-          (isSelected ? '<span class="selected-pill">✓ Dipilih</span>' : '') +
+          (isSelected ? '<span class="selected-badge">✓ Dipilih</span>' : '') +
           '</div>' +
           '<div class="product-body">' +
-          '<h3 class="product-title">' +
+          '<h3 class="product-name">' +
           pkg.productName +
           '</h3>' +
           '<p class="product-contents">' +
           pkg.contents +
           '</p>' +
-          freeGiftHtml +
+          formatFreeGiftTag(pkg) +
           shadesHtml +
-          '<div class="price-row">' +
-          '<span class="price-label">Harga Promosi</span>' +
+          '<div class="product-price-line">' +
+          '<span class="supporting-text">Harga Promosi</span>' +
           '<strong class="price-promo">' +
           formatRM(pkg.priceSen) +
           '</strong>' +
@@ -626,7 +594,6 @@
       })
       .join('');
 
-    // Bind shade dropdowns
     grid.querySelectorAll('.shade-select').forEach((sel) => {
       sel.addEventListener('change', (e) => {
         const pkgId = e.target.dataset.pkgId;
@@ -636,7 +603,6 @@
       });
     });
 
-    // Bind add / inc / dec / remove buttons
     grid.querySelectorAll('[data-cart-action]').forEach((btn) => {
       btn.addEventListener('click', () => {
         updateCartItem(btn.dataset.pkgId, btn.dataset.cartAction);
@@ -645,8 +611,14 @@
   }
 
   function updateCartItem(packageId, action) {
+    // Prevent accidental duplicate taps within 180ms
+    const now = Date.now();
+    if (now - state.lastCartActionAt < 180) return;
+    state.lastCartActionAt = now;
+
     const pkg = PRODUCTS.packages.find((p) => p.packageId === packageId);
     if (!pkg) return;
+
     const entry = state.cart[packageId];
     const prevQty = entry.qty;
 
@@ -663,7 +635,6 @@
 
     const { subtotalSen } = getCartTotals();
 
-    // Analytics tracking
     if (prevQty === 0 && entry.qty > 0) {
       ANALYTICS.track('product_selected', {
         productId: pkg.productId,
@@ -693,7 +664,6 @@
       });
     }
 
-    // Lucky Draw RM100 threshold tracking
     if (subtotalSen >= CAMPAIGN.luckyDraw.minSpendSen && !state.thresholdReachedLogged) {
       state.thresholdReachedLogged = true;
       ANALYTICS.track('lucky_draw_threshold_reached', { cartValueSen: subtotalSen });
@@ -703,7 +673,7 @@
 
     if (state.currentStep === 'shop') {
       renderProducts();
-      updateShopProgress();
+      updateShopTracker();
     } else if (state.currentStep === 'checkout') {
       renderOrderSummary();
     }
@@ -711,22 +681,18 @@
     updateStickyCart();
   }
 
-  function getProgressCopy(subtotalSen) {
+  function getEligibilityCopy(subtotalSen) {
     const minSen = CAMPAIGN.luckyDraw.minSpendSen;
     const pct = Math.min(100, (subtotalSen / minSen) * 100);
     const qualified = subtotalSen >= minSen;
 
     let msg;
     if (qualified) {
-      msg = 'Tahniah Kak! Nilai pilihan akak dah mencapai minimum RM100 bagi cabutan bertuah! 🎉';
+      msg = 'Alhamdulillah! Jumlah pilihan akak dah mencapai RM100.';
     } else if (subtotalSen > 0) {
-      msg =
-        'Tambah ' +
-        formatRM(minSen - subtotalSen) +
-        ' lagi untuk mencapai minimum pembelian RM100 bagi cabutan bertuah!';
+      msg = 'Tambah ' + formatRM(minSen - subtotalSen) + ' lagi untuk mencapai minimum RM100.';
     } else {
-      msg =
-        'Pilih pakej kegemaran akak. Pembelian minimum RM100 sebulan melayakkan akak dipertimbangkan untuk Cabutan Bertuah 2027!';
+      msg = 'Pilih pakej kegemaran akak untuk melihat peluang Cabutan Bertuah RM100.';
     }
 
     return {
@@ -737,16 +703,15 @@
     };
   }
 
-  function updateShopProgress() {
+  function updateShopTracker() {
     const { subtotalSen } = getCartTotals();
-    const info = getProgressCopy(subtotalSen);
-
-    const card = $('#shop-progress-card');
+    const info = getEligibilityCopy(subtotalSen);
+    const card = $('#shop-tracker');
     card.classList.toggle('is-qualified', info.qualified);
-    $('#shop-progress-counter').textContent = info.counterText;
-    $('#shop-progress-fill').style.width = info.pct.toFixed(1) + '%';
-    $('#shop-progress-native').value = Math.min(CAMPAIGN.luckyDraw.minSpendSen, subtotalSen);
-    $('#shop-progress-msg').textContent = info.msg;
+    $('#tracker-amount').textContent = info.counterText;
+    $('#tracker-fill').style.width = info.pct.toFixed(1) + '%';
+    $('#tracker-native').value = Math.min(CAMPAIGN.luckyDraw.minSpendSen, subtotalSen);
+    $('#tracker-msg').textContent = info.msg;
   }
 
   function updateStickyCart() {
@@ -759,14 +724,15 @@
 
     if (shouldShow) {
       $('#sticky-cart-count').textContent = totalPackages + ' Pakej Dipilih';
-      $('#sticky-cart-total').textContent = 'Jumlah ' + formatRM(subtotalSen);
+      $('#sticky-cart-total').textContent = formatRM(subtotalSen);
     }
   }
 
   // =========================================================================
-  // 7. STEP 7 & 8 — ORDER SUMMARY & CHECKOUT METHOD SELECTION
+  // 8. STEP 6 & 7 — ORDER SUMMARY, CHECKOUT CHOICE & SELF-CHECKOUT
   // =========================================================================
-  function setCheckoutSubView(subView) {
+  function setCheckoutSubView(subView, options) {
+    const opts = options || {};
     state.checkoutSubView = subView;
     $('#checkout-summary-stage').hidden = subView !== 'summary';
     $('#self-checkout-stage').hidden = subView !== 'self';
@@ -788,6 +754,10 @@
       });
     }
 
+    if (!opts.skipHistory && window.history && window.history.pushState) {
+      window.history.pushState({ step: 'checkout', subView }, '', '#checkout-' + subView);
+    }
+
     window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
   }
 
@@ -797,16 +767,15 @@
 
     $('#empty-cart-box').hidden = !isEmpty;
     $('#populated-cart-box').hidden = isEmpty;
-
     if (isEmpty) return;
 
     const listEl = $('#summary-items');
     listEl.innerHTML = items
       .map((entry) => {
         const pkg = entry.pkg;
-        const shadeText =
+        const shadeLine =
           pkg.isFoundation && entry.shades.length > 0
-            ? '<p class="summary-item-meta">Warna Foundation: ' +
+            ? '<p class="summary-item-sub">Warna: ' +
               (entry.shades.length === 1
                 ? entry.shades[0]
                 : entry.shades.map((s, i) => 'Unit ' + (i + 1) + ': ' + s).join(', ')) +
@@ -814,34 +783,31 @@
             : '';
 
         return (
-          '<div class="summary-item-card">' +
-          '<img class="summary-item-img" src="' +
+          '<div class="summary-card">' +
+          '<img class="summary-thumb" src="' +
           pkg.image +
           '" alt="' +
           pkg.imageAlt +
-          '" width="112" height="92">' +
+          '" width="80" height="80">' +
           '<div>' +
-          '<p class="summary-item-title">' +
+          '<p class="summary-item-name">' +
           pkg.productName +
           ' – ' +
           pkg.packageName +
           '</p>' +
-          '<p class="summary-item-meta">' +
+          '<p class="summary-item-sub">' +
           pkg.contents +
           '</p>' +
-          shadeText +
-          '<p class="summary-item-meta">Harga pakej: ' +
-          formatRM(pkg.priceSen) +
-          '</p>' +
+          shadeLine +
           '</div>' +
-          '<div class="summary-item-actions">' +
+          '<div class="summary-item-footer">' +
           '<div class="qty-stepper">' +
           '<button type="button" class="qty-btn" data-sum-action="dec" data-pkg-id="' +
           pkg.packageId +
           '" aria-label="Kurangkan kuantiti ' +
           pkg.productName +
           '">−</button>' +
-          '<span class="qty-count">' +
+          '<span class="qty-num">' +
           entry.qty +
           '</span>' +
           '<button type="button" class="qty-btn" data-sum-action="inc" data-pkg-id="' +
@@ -851,12 +817,12 @@
           '">+</button>' +
           '</div>' +
           '<div class="qty-right">' +
-          '<strong class="qty-subtotal">' +
+          '<strong class="qty-sub">' +
           formatRM(pkg.priceSen * entry.qty) +
           '</strong>' +
-          '<button type="button" class="btn-remove-inline" data-sum-action="remove" data-pkg-id="' +
+          '<button type="button" class="btn-remove-sm" data-sum-action="remove" data-pkg-id="' +
           pkg.packageId +
-          '">Buang Produk</button>' +
+          '">Buang</button>' +
           '</div>' +
           '</div>' +
           '</div>'
@@ -872,22 +838,21 @@
 
     $('#summary-subtotal').textContent = formatRM(subtotalSen);
 
-    const prog = getProgressCopy(subtotalSen);
+    const prog = getEligibilityCopy(subtotalSen);
     $('#summary-ld-counter').textContent = prog.counterText;
     $('#summary-ld-fill').style.width = prog.pct.toFixed(1) + '%';
+    $('#summary-ld-fill').style.background = prog.qualified
+      ? 'var(--success)'
+      : 'linear-gradient(90deg, var(--burgundy) 0%, var(--gold) 100%)';
     $('#summary-ld-msg').textContent = prog.msg;
-    $('#summary-ld-fill').style.backgroundColor = prog.qualified
-      ? 'var(--success-green)'
-      : 'var(--red-primary)';
 
-    // Optional skin condition share checkbox (only shown if user answered greeting)
     $('#wa-share-skin-wrap').hidden = !state.selectedSkinId;
     updateWhatsAppSalesLink();
   }
 
   function updateWhatsAppSalesLink() {
     const { items, subtotalSen } = getCartTotals();
-    const skinObj = CAMPAIGN.copywriting.greeting.skinOptions.find(
+    const skinObj = CAMPAIGN.copywriting.step2.skinOptions.find(
       (o) => o.id === state.selectedSkinId
     );
     const msg = WHATSAPP.buildOrderMessage({
@@ -899,16 +864,13 @@
     $('#btn-choose-wa').href = WHATSAPP.buildUrl(msg);
   }
 
-  // =========================================================================
-  // 8. FLOW A — SELF CHECKOUT LOGIC
-  // =========================================================================
   function renderPaymentOptions() {
     const container = $('#payment-options');
     container.innerHTML = SHIPPING.paymentMethods
       .map((pm) => {
         const checked = state.selectedPaymentMethod === pm.id;
         return (
-          '<label class="payment-option-card' +
+          '<label class="payment-card' +
           (checked ? ' is-selected' : '') +
           '" for="pm-' +
           pm.id +
@@ -921,10 +883,10 @@
           (checked ? ' checked' : '') +
           '>' +
           '<div>' +
-          '<span class="payment-option-title">' +
+          '<span class="payment-title">' +
           pm.label +
           '</span>' +
-          '<span class="payment-badge">' +
+          '<span class="payment-pill">' +
           pm.badge +
           '</span>' +
           '<span class="payment-desc">' +
@@ -958,17 +920,14 @@
       return;
     }
 
-    const discountSen = 0;
     const shippingSen = SHIPPING.calculateShippingSen(
       state.selectedPaymentMethod,
       state.selectedState
     );
-    const finalTotalSen = Math.max(0, subtotalSen - discountSen + shippingSen);
+    const finalTotalSen = subtotalSen + shippingSen;
 
-    // Show COD policy box only when COD is selected
     $('#cod-policy-box').hidden = state.selectedPaymentMethod !== 'cod';
 
-    // Mini item list
     $('#co-mini-items').innerHTML = items
       .map((entry) => {
         const shadeNote =
@@ -1010,7 +969,7 @@
     $('#co-shipping').textContent = shippingSen === 0 ? 'PERCUMA (RM0.00)' : formatRM(shippingSen);
     $('#co-final-total').textContent = formatRM(finalTotalSen);
 
-    const prog = getProgressCopy(subtotalSen);
+    const prog = getEligibilityCopy(subtotalSen);
     $('#co-luckydraw-note').textContent = '🎁 Cabutan Bertuah 2027: ' + prog.msg;
   }
 
@@ -1046,25 +1005,23 @@
 
     const validation = CHECKOUT.validateForm(formData);
     if (!validation.isValid) {
-      let firstErrorInput = null;
+      let firstError = null;
       Object.entries(validation.errors).forEach(([field, msg]) => {
         const errEl = $('#err-' + field);
         if (errEl) errEl.textContent = msg;
         const inputEl = document.querySelector('[name="' + field + '"]');
         if (inputEl) {
           inputEl.classList.add('has-error');
-          if (!firstErrorInput) firstErrorInput = inputEl;
+          if (!firstError) firstError = inputEl;
         }
       });
-      if (firstErrorInput) firstErrorInput.focus();
+      if (firstError) firstError.focus();
       return;
     }
 
-    const discountSen = 0;
     const shippingSen = SHIPPING.calculateShippingSen(formData.paymentMethod, formData.state);
-    const finalTotalSen = subtotalSen - discountSen + shippingSen;
+    const finalTotalSen = subtotalSen + shippingSen;
 
-    // Track order_submitted (NEVER order_completed in frontend mockup)
     ANALYTICS.track('order_submitted', {
       cartValueSen: subtotalSen,
       checkoutMethod: 'self_checkout',
@@ -1074,7 +1031,7 @@
     const payload = CHECKOUT.buildIntegrationPayload({
       items,
       subtotalSen,
-      discountSen,
+      discountSen: 0,
       shippingSen,
       finalTotalSen,
       formData,
@@ -1086,22 +1043,22 @@
         : 'Cash On Delivery (COD)';
 
     $('#confirm-details').innerHTML =
-      '<div><strong>No. Rujukan Simulasi:</strong> ' +
+      '<div><strong>No. Rujukan Demo:</strong> ' +
       payload.demoReference +
       '</div>' +
       '<div><strong>Kaedah Pembayaran:</strong> ' +
       payLabel +
       '</div>' +
-      '<div><strong>Negeri Penghantaran:</strong> ' +
+      '<div><strong>Negeri:</strong> ' +
       formData.state +
       '</div>' +
-      '<div><strong>Subtotal Produk:</strong> ' +
+      '<div><strong>Subtotal:</strong> ' +
       formatRM(subtotalSen) +
       '</div>' +
       '<div><strong>Caj Penghantaran:</strong> ' +
       (shippingSen === 0 ? 'PERCUMA (RM0.00)' : formatRM(shippingSen)) +
       '</div>' +
-      '<div><strong>Jumlah Akhir Simulasi:</strong> ' +
+      '<div><strong>Jumlah Keseluruhan:</strong> ' +
       formatRM(finalTotalSen) +
       '</div>';
 
@@ -1110,54 +1067,44 @@
   }
 
   // =========================================================================
-  // 9. BIND GLOBAL EVENTS
+  // 9. BIND EVENTS & BOOT
   // =========================================================================
   function bindEvents() {
     $('#btn-brand-home').addEventListener('click', () => goToStep('greeting'));
 
-    // Skip Engagement buttons
-    const handleSkip = () => {
+    $('#btn-skip-promo').addEventListener('click', () => {
       ANALYTICS.track('engagement_skipped');
       goToStep('shop');
-    };
-    $('#btn-skip-promo').addEventListener('click', handleSkip);
-    $('#btn-skip-inline').addEventListener('click', handleSkip);
+    });
 
-    // Greeting -> Surprise
+    $('#btn-to-skincheck').addEventListener('click', () => goToStep('skincheck'));
     $('#btn-to-surprise').addEventListener('click', () => goToStep('surprise'));
 
-    // Surprise -> Lucky Draw
     $('#btn-open-gift').addEventListener('click', handleOpenGift);
-    $('#gift-box-btn').addEventListener('click', handleOpenGift);
+    $('#gift-trigger').addEventListener('click', handleOpenGift);
 
-    // Lucky Draw -> Shop
     $('#btn-want-to-win').addEventListener('click', () => {
       ANALYTICS.track('lucky_draw_cta_clicked');
       goToStep('shop');
     });
 
-    // Back links
     document.querySelectorAll('[data-go-step]').forEach((btn) => {
       btn.addEventListener('click', () => goToStep(btn.dataset.goStep));
     });
 
-    // Sticky Cart -> Order Summary (NOT WhatsApp!)
     $('#btn-proceed-summary').addEventListener('click', () => {
       goToStep('checkout', { subView: 'summary' });
     });
 
-    // Order Summary buttons
     $('#btn-add-more-products').addEventListener('click', () => goToStep('shop'));
     $('#btn-edit-selection').addEventListener('click', () => goToStep('shop'));
     $('#btn-empty-back-shop').addEventListener('click', () => goToStep('shop'));
 
-    // Optional skin condition share checkbox
     $('#chk-share-skin').addEventListener('change', (e) => {
       state.shareSkinInWhatsApp = e.target.checked;
       updateWhatsAppSalesLink();
     });
 
-    // Checkout Method A: Order Sendiri
     $('#btn-choose-self').addEventListener('click', () => {
       const { subtotalSen } = getCartTotals();
       ANALYTICS.track('self_checkout_clicked', {
@@ -1167,7 +1114,6 @@
       setCheckoutSubView('self');
     });
 
-    // Checkout Method B: Chat Team Sales (never recorded as completed sale!)
     $('#btn-choose-wa').addEventListener('click', () => {
       const { subtotalSen } = getCartTotals();
       ANALYTICS.track('whatsapp_sales_clicked', {
@@ -1176,7 +1122,6 @@
       });
     });
 
-    // WhatsApp Enquiry buttons (without purchase)
     const trackEnquiry = () => {
       const { subtotalSen } = getCartTotals();
       ANALYTICS.track('whatsapp_enquiry_clicked', { cartValueSen: subtotalSen });
@@ -1184,7 +1129,6 @@
     $('#floating-wa').addEventListener('click', trackEnquiry);
     $('#btn-ask-lin-first').addEventListener('click', trackEnquiry);
 
-    // Self Checkout Back & State Change & Submit
     $('#btn-back-to-summary').addEventListener('click', () => {
       const { subtotalSen } = getCartTotals();
       ANALYTICS.track('checkout_abandoned', {
@@ -1202,20 +1146,24 @@
 
     $('#self-checkout-form').addEventListener('submit', handleCheckoutSubmit);
 
-    // Demo Confirmation Actions
     $('#btn-demo-back-shop').addEventListener('click', () => goToStep('shop'));
     $('#btn-demo-restart').addEventListener('click', () => {
-      sessionStorage.removeItem(CART_STORAGE_KEY);
-      sessionStorage.removeItem(SKIN_STORAGE_KEY);
-      window.location.reload();
+      sessionStorage.removeItem(CART_KEY);
+      sessionStorage.removeItem(SKIN_KEY);
+      sessionStorage.removeItem(WELLBEING_KEY);
+      window.location.href = window.location.pathname;
     });
   }
 
-  // Boot Application
   initCart();
-  hydrateStaticContent();
-  renderSkinChoices();
+  hydrateContent();
+  renderWellbeingButtons();
+  renderSkinCards();
   bindEvents();
+
+  if (window.history && window.history.replaceState) {
+    window.history.replaceState({ step: 'greeting', subView: 'summary' }, '', '#greeting');
+  }
   ANALYTICS.track('landing_page_view');
-  goToStep('greeting', { skipScroll: true });
+  goToStep('greeting', { skipScroll: true, skipHistory: true });
 })();

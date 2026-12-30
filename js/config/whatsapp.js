@@ -11,7 +11,7 @@ window.ADDAR_WHATSAPP = {
   displayNumber: '010-371 8996',
   floatingLabel: 'Perlukan Bantuan?',
   enquiryMessage:
-    'Assalamualaikum Kak Lin! Saya nak tanya tentang promosi ADDAR Beauty 2027. Boleh bantu saya pilih pakej yang sesuai?',
+    'Assalamualaikum Kak Lin! Saya nak tanya tentang Promosi Tahun Baru ADDAR 2027. Boleh bantu saya pilih pakej yang sesuai?',
 
   formatRM(sen) {
     return 'RM' + (sen / 100).toFixed(2);
@@ -33,14 +33,14 @@ window.ADDAR_WHATSAPP = {
     const lines = [
       'Assalamualaikum Kak Lin! ❤️',
       '',
-      'Saya berminat dengan promosi ADDAR Beauty 2027 dan perlukan bantuan untuk membuat tempahan.',
+      'Saya berminat dengan Promosi Tahun Baru ADDAR 2027.',
     ];
 
     if (shareSkinCondition && skinConditionLabel) {
       lines.push('', 'Keadaan kulit saya:', skinConditionLabel);
     }
 
-    lines.push('', '🛍️ PILIHAN PAKEJ SAYA');
+    lines.push('', 'Pilihan saya:');
 
     items.forEach((entry, index) => {
       const pkg = entry.pkg;
@@ -57,17 +57,14 @@ window.ADDAR_WHATSAPP = {
         lines.push('   Warna Foundation: ' + shadeSummary);
       }
       lines.push('   Kuantiti: ' + entry.qty);
-      lines.push('   ' + this.formatRM(lineTotalSen));
+      lines.push('   Harga: ' + this.formatRM(lineTotalSen));
     });
 
     lines.push(
       '',
-      '💰 Jumlah: ' + this.formatRM(subtotalSen),
-      '(Belum termasuk caj penghantaran)',
+      'Jumlah: ' + this.formatRM(subtotalSen),
       '',
-      '🎁 Saya juga berminat dengan Cabutan Bertuah 2027.',
-      '',
-      'Boleh bantu saya semak stok dan teruskan tempahan?'
+      'Boleh bantu saya untuk teruskan tempahan?'
     );
 
     return lines.join('\n');
